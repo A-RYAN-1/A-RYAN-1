@@ -20,7 +20,7 @@ Joined as an intern in January 2026 and converted to full-time in six months. B.
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="26 open-source PRs merged, 715 LeetCode problems solved, 5 engineering posts, 7 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="28 open-source PRs merged, 715 LeetCode problems solved, 6 engineering posts, 7 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
@@ -86,6 +86,8 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
   <a href="https://github.com/sustainable-computing-io/kepler"><img src="https://github.com/sustainable-computing-io.png?size=64" width="48" height="48" alt="Kepler" title="Kepler"></a>
   <a href="https://github.com/ONEARMY/community-platform"><img src="https://github.com/ONEARMY.png?size=64" width="48" height="48" alt="community-platform" title="community-platform"></a>
   <a href="https://github.com/rubyforgood/casa"><img src="https://github.com/rubyforgood.png?size=64" width="48" height="48" alt="casa" title="casa"></a>
+  <a href="https://github.com/Bisman-Singh/helm"><img src="https://github.com/Bisman-Singh.png?size=64" width="48" height="48" alt="helm" title="helm"></a>
+  <a href="https://github.com/kutluhaneth46/bera-geth"><img src="https://github.com/kutluhaneth46.png?size=64" width="48" height="48" alt="bera-geth" title="bera-geth"></a>
 </p>
 <!-- logos:end -->
 
@@ -107,10 +109,12 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 | 13 | [Kepler](https://github.com/sustainable-computing-io/kepler) | Energy use per Kubernetes pod and container, as Prometheus metrics | [#2584](https://github.com/sustainable-computing-io/kepler/pull/2584) [#2591](https://github.com/sustainable-computing-io/kepler/pull/2591) [#2592](https://github.com/sustainable-computing-io/kepler/pull/2592) [#2641](https://github.com/sustainable-computing-io/kepler/pull/2641) [#2709](https://github.com/sustainable-computing-io/kepler/pull/2709) | ![stars](https://img.shields.io/github/stars/sustainable-computing-io/kepler?style=flat-square&logo=github&color=lightgrey) |
 | 14 | [community-platform](https://github.com/ONEARMY/community-platform) | Precious Plastic community platform (React, TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946) [#4950](https://github.com/ONEARMY/community-platform/pull/4950) [#4954](https://github.com/ONEARMY/community-platform/pull/4954) [#5039](https://github.com/ONEARMY/community-platform/pull/5039) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
 | 15 | [casa](https://github.com/rubyforgood/casa) | Multi-tenant case management for CASA child-advocacy programs (Ruby on Rails) | [#7319](https://github.com/rubyforgood/casa/pull/7319) | ![stars](https://img.shields.io/github/stars/rubyforgood/casa?style=flat-square&logo=github&color=lightgrey) |
+| 16 | [helm](https://github.com/Bisman-Singh/helm) | The Kubernetes Package Manager | [#1](https://github.com/Bisman-Singh/helm/pull/1) | ![stars](https://img.shields.io/github/stars/Bisman-Singh/helm?style=flat-square&logo=github&color=lightgrey) |
+| 17 | [bera-geth](https://github.com/kutluhaneth46/bera-geth) | Go implementation of the Berachain protocol | [#1](https://github.com/kutluhaneth46/bera-geth/pull/1) | ![stars](https://img.shields.io/github/stars/kutluhaneth46/bera-geth?style=flat-square&logo=github&color=lightgrey) |
 <!-- contrib:end -->
 
 <!-- open:start -->
-Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [grafana #137887](https://github.com/grafana/grafana/pull/137887), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580) and [18 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
+Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [grafana #137887](https://github.com/grafana/grafana/pull/137887), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580) and [16 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
 <!-- open:end -->
 
 ---
@@ -128,6 +132,7 @@ My merged work is indexed in the [XERJ Corpus Hub](https://hub.xerj.org/contribu
 Production bugs, written as stories with the measured fix.
 
 <!-- writing:start -->
+- [A Worktree Is Not a Cheaper Clone](https://medium.com/@aryan0deshmukh/a-worktree-is-not-a-cheaper-clone-032c921cd500): One branch lives in one place
 - [size-4 Is Not 16 Pixels](https://medium.com/@aryan0deshmukh/size-4-is-not-16-pixels-58d69e9c15f1): The compiled CSS was byte-identical at every spacing value. The icon still rendered 20px instead of 16px.
 - [The Line git blame Can’t See](https://medium.com/@aryan0deshmukh/the-line-git-blame-cant-see-b151afd654f1): git blame tells you who touched a line last. For a line that’s already been deleted, it has no answer at all.
 - [The Fix That Only Reached Half the Server](https://medium.com/@aryan0deshmukh/the-fix-that-only-reached-half-the-server-942aeb0665ac): We fixed a config file, restarted the app and watched one feature recover. The other kept failing for a day and a half.
