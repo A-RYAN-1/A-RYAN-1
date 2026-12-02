@@ -25,7 +25,7 @@ MAX_POSTS_LISTED = 6
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
-SKIP_OWNERS = {ME.lower(), "biagiopietro"}
+SKIP_OWNERS = {ME.lower()}
 WHAT = {
     "sustainable-computing-io/kepler": ("Kepler", "Energy use per Kubernetes pod and container, as Prometheus metrics"),
     "prometheus-operator/prometheus-operator": ("Prometheus Operator", "Kubernetes operator for Prometheus and Alertmanager"),
@@ -84,8 +84,14 @@ def leetcode():
 
 
 def merged_prs(tok):
-    """{repo: [pr numbers]} for merged PRs of ours in other people's repos."""
+    """({repo: [pr numbers]}, [(fork repo, pr number, title)]).
+
+    Merged PRs into other people's own repositories count. A PR merged into somebody's fork
+    (a fix handed to another contributor's branch) is not a merged contribution; it is
+    returned separately and shown in its own section until the upstream PR lands.
+    """
     out = defaultdict(list)
+    titles = {}
     page = 1
     while True:
         d = gh_get(f"/search/issues?q=author:{ME}+is:pr+is:merged&per_page=100&page={page}", tok)
@@ -93,10 +99,47 @@ def merged_prs(tok):
             repo = it["repository_url"].split("/repos/")[1]
             if repo.split("/")[0].lower() not in SKIP_OWNERS:
                 out[repo].append(it["number"])
+                titles[(repo, it["number"])] = it["title"]
         if len(d["items"]) < 100:
             break
         page += 1
-    return {r: sorted(n) for r, n in out.items()}
+    counted, via = {}, []
+    for repo, nums in out.items():
+        if gh_get(f"/repos/{repo}", tok).get("fork"):
+            via += [(repo, n, titles[(repo, n)]) for n in nums]
+        else:
+            counted[repo] = sorted(nums)
+    return counted, sorted(via)
+
+
+def landed_status(up, tok):
+    """Plain-word state of the upstream PR a fork-merged fix was handed to, and whether our commit is in it."""
+    repo, num = up.split("#")
+    pr = gh_get(f"/repos/{repo}/pulls/{num}", tok)
+    if pr.get("merged_at"):
+        commits = gh_get(f"/repos/{repo}/pulls/{num}/commits?per_page=100", tok)
+        ours = any((c.get("author") or {}).get("login") == ME for c in commits)
+        sha = (pr.get("merge_commit_sha") or "")[:7]
+        return (f"landed in main ([{sha}](https://github.com/{repo}/commit/{pr['merge_commit_sha']}))" if ours
+                else "merged without our commit")
+    return "in review" if pr["state"] == "open" else "closed unmerged"
+
+
+def landed_block(via, tok):
+    """Fixes merged into another contributor's fork, with where the upstream PR stands. Not counted as merged PRs."""
+    if not via:
+        return ""
+    mapping = json.loads((ROOT / "data" / "landed.json").read_text(encoding="utf-8"))
+    rows = ["| Our fix | Handed to | Upstream PR | Status |", "|---|---|---|---|"]
+    for repo, n, title in via:
+        up = mapping.get(f"{repo}#{n}")
+        if not up:
+            print(f"MISSING landed.json entry for {repo}#{n}")
+            continue
+        ur, un = up.split("#")
+        rows.append(f"| {title} | [{repo}#{n}](https://github.com/{repo}/pull/{n}) | "
+                    f"[{ur}#{un}](https://github.com/{ur}/pull/{un}) | {landed_status(up, tok)} |")
+    return chr(10).join(rows) if len(rows) > 2 else ""
 
 
 def open_prs(tok):
@@ -298,7 +341,7 @@ def replace_block(text, name, body):
 
 def check_stories(tok):
     """--check-stories: print the top-3 repos by stars that still need a story file; write nothing. Exit 1 if any."""
-    prs = merged_prs(tok)
+    prs, _via = merged_prs(tok)
     info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
     _fixes, missing = fixes_block(prs, info)
     return 1 if missing else 0
@@ -308,7 +351,7 @@ def main():
     tok = token()
     if "--check-stories" in sys.argv:
         raise SystemExit(check_stories(tok))
-    prs = merged_prs(tok)
+    prs, via = merged_prs(tok)
     n_prs = sum(len(v) for v in prs.values())
     lc = leetcode()
     live = live_projects(tok)
@@ -338,6 +381,8 @@ def main():
     fixes, _missing = fixes_block(prs, info)
     if fixes:
         text = replace_block(text, "fixes", fixes)
+    if "<!-- landed:start -->" in text:
+        text = replace_block(text, "landed", landed_block(via, tok))
     xerj = xerj_block(prs)
     if xerj:
         text = replace_block(text, "xerj", xerj)
