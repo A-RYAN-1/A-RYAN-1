@@ -127,7 +127,7 @@ A fix of mine merged into another contributor's branch of a project. It is not c
 <!-- landed:end -->
 
 <!-- open:start -->
-Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580), [chatwoot #16388](https://github.com/chatwoot/chatwoot/pull/16388) and [18 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
+Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580), [chatwoot #16388](https://github.com/chatwoot/chatwoot/pull/16388) and [19 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
 <!-- open:end -->
 
 ---
