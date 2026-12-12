@@ -219,23 +219,14 @@ def display(repo, info):
     return repo.split("/")[1], desc
 
 
-PAGE_SIZE = 8  # rows shown at once; the rest sit in a collapsed block (a README cannot paginate)
-
-
 def pr_table(prs, info):
-    head = ["| # | Project | What it is | Merged PRs | Stars |", "|---|---|---|---|---|"]
-    rows = []
+    rows = ["| # | Project | What it is | Merged PRs | Stars |", "|---|---|---|---|---|"]
     for i, (repo, nums) in enumerate(ranked(prs, info), 1):
         name, desc = display(repo, info[repo])
         links = " ".join(f"[#{n}](https://github.com/{repo}/pull/{n})" for n in nums)
         badge = f"![stars](https://img.shields.io/github/stars/{repo}?style=flat-square&logo=github&color=lightgrey)"
         rows.append(f"| {i} | [{name}](https://github.com/{repo}) | {desc} | {links} | {badge} |")
-    out = "\n".join(head + rows[:PAGE_SIZE])
-    if len(rows) > PAGE_SIZE:
-        out += (f"\n\n<details>\n<summary><b>Show the other {len(rows) - PAGE_SIZE} projects "
-                f"({PAGE_SIZE + 1} to {len(rows)})</b></summary>\n\n"
-                + "\n".join(head + rows[PAGE_SIZE:]) + "\n\n</details>")
-    return out
+    return "\n".join(rows)
 
 
 def logo_row(prs, info):
