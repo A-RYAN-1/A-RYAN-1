@@ -48,6 +48,12 @@ Mostly easy and medium problems in C++, updated daily from my [LeetCode profile]
 Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 
 <!-- fixes:start -->
+### Grafana: negative clock values keep their sign, and Go durations validate like Go
+
+- Failure: the `clocks` and `clockms` units printed `000ms` for -3600 seconds because negatives took the under-one-second branch, and the Go duration validator rejected `1h30m` while accepting `abc5s` (issue #137878).
+- Fix: negatives are formatted by magnitude with an "ago" suffix, like the sibling formats, and the validator uses an anchored pattern that fails in linear time. A review of my own diff showed that tightening the neighbouring Grafana validator would break `now-5m` in the time picker, so that matching stayed and a test pins it.
+- Result: 13 new tests fail on the base; merged in 27 days after the maintainer's two notes (a real timing assertion) and the owning team's approval, +87 -5 over 4 files. [PR #137887](https://github.com/grafana/grafana/pull/137887) [PR #137887](https://github.com/grafana/grafana/pull/137887)
+
 ### rclone: the mount's background downloader limits are now flags
 
 - Failure: streaming audio from a mount with `--vfs-cache-mode full` stopped and restarted its download thread every few seconds, because a 5 second idle limit and a 10 error limit were hard-coded in the downloader (issue #10148); a broken backend could also freeze a mount for minutes.
@@ -59,12 +65,6 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 - Failure: `SELECT SOUNDEX(name)` failed with "FUNCTION soundex does not exist" (issue #3930, open since 2017), so a MySQL migration with SOUNDEX in a query broke outright. An earlier attempt had been closed unmerged.
 - Fix: one encoder with three modes (UTF-8 characters, Latin-1 bytes, binary) chosen once when the signature is built, scalar and vectorized. A reviewer caught my first Latin-1 rule as a mismatch, so I read MySQL's own character table and tested all 256 leading bytes against a real MySQL 8.0.46.
 - Result: merged in 19 days with two approvals, 12 files; the reviewer re-ran 65,792 Latin-1 cases independently, and a maintainer wrote the companion test PR. [PR #72222](https://github.com/pingcap/tidb/pull/72222)
-
-### Actual Budget: bank sync outages now say what happened
-
-- Failure: when SimpleFIN returned a maintenance page, the sync banner showed "An internal error occurred". The server had since learned to answer `SERVER_DOWN`, but the client had no mapping for it.
-- Fix: a new `server-down` sync status carried through the account model, the database type and the error mapping, with its own banner message. No migration was needed because the column is free text.
-- Result: three tests, one per layer, that fail without the change and pass with it; typecheck clean. [PR #9299](https://github.com/actualbudget/actual/pull/9299)
 <!-- fixes:end -->
 
 ## Contributions
@@ -127,7 +127,7 @@ A fix of mine merged into another contributor's branch of a project. It is not c
 <!-- landed:end -->
 
 <!-- open:start -->
-Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580), [chatwoot #16388](https://github.com/chatwoot/chatwoot/pull/16388) and [17 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
+Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580), [chatwoot #16388](https://github.com/chatwoot/chatwoot/pull/16388) and [18 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
 <!-- open:end -->
 
 ---
