@@ -20,7 +20,7 @@ Joined as an intern in January 2026 and converted to full-time in six months. B.
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="29 open-source PRs merged, 721 LeetCode problems solved, 6 engineering posts, 8 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="31 open-source PRs merged, 721 LeetCode problems solved, 7 engineering posts, 8 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
@@ -85,6 +85,7 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
   <a href="https://github.com/concourse/concourse"><img src="https://github.com/concourse.png?size=64" width="48" height="48" alt="concourse" title="concourse"></a>
   <a href="https://github.com/vektra/mockery"><img src="https://github.com/vektra.png?size=64" width="48" height="48" alt="mockery" title="mockery"></a>
   <a href="https://github.com/tortoise/tortoise-orm"><img src="https://github.com/tortoise.png?size=64" width="48" height="48" alt="tortoise-orm" title="tortoise-orm"></a>
+  <a href="https://github.com/RubyMoney/money-rails"><img src="https://github.com/RubyMoney.png?size=64" width="48" height="48" alt="money-rails" title="money-rails"></a>
   <a href="https://github.com/sustainable-computing-io/kepler"><img src="https://github.com/sustainable-computing-io.png?size=64" width="48" height="48" alt="Kepler" title="Kepler"></a>
   <a href="https://github.com/ONEARMY/community-platform"><img src="https://github.com/ONEARMY.png?size=64" width="48" height="48" alt="community-platform" title="community-platform"></a>
   <a href="https://github.com/rubyforgood/casa"><img src="https://github.com/rubyforgood.png?size=64" width="48" height="48" alt="casa" title="casa"></a>
@@ -108,9 +109,10 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 | 12 | [concourse](https://github.com/concourse/concourse) | Concourse is a container-based automation system written in Go. It's mostly used for... | [#9792](https://github.com/concourse/concourse/pull/9792) | ![stars](https://img.shields.io/github/stars/concourse/concourse?style=flat-square&logo=github&color=lightgrey) |
 | 13 | [mockery](https://github.com/vektra/mockery) | A mock code autogenerator for Go | [#1207](https://github.com/vektra/mockery/pull/1207) | ![stars](https://img.shields.io/github/stars/vektra/mockery?style=flat-square&logo=github&color=lightgrey) |
 | 14 | [tortoise-orm](https://github.com/tortoise/tortoise-orm) | Familiar asyncio ORM for python, built with relations in mind | [#2387](https://github.com/tortoise/tortoise-orm/pull/2387) | ![stars](https://img.shields.io/github/stars/tortoise/tortoise-orm?style=flat-square&logo=github&color=lightgrey) |
-| 15 | [Kepler](https://github.com/sustainable-computing-io/kepler) | Energy use per Kubernetes pod and container, as Prometheus metrics | [#2584](https://github.com/sustainable-computing-io/kepler/pull/2584) [#2591](https://github.com/sustainable-computing-io/kepler/pull/2591) [#2592](https://github.com/sustainable-computing-io/kepler/pull/2592) [#2641](https://github.com/sustainable-computing-io/kepler/pull/2641) [#2709](https://github.com/sustainable-computing-io/kepler/pull/2709) | ![stars](https://img.shields.io/github/stars/sustainable-computing-io/kepler?style=flat-square&logo=github&color=lightgrey) |
-| 16 | [community-platform](https://github.com/ONEARMY/community-platform) | Precious Plastic community platform (React, TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946) [#4950](https://github.com/ONEARMY/community-platform/pull/4950) [#4954](https://github.com/ONEARMY/community-platform/pull/4954) [#5039](https://github.com/ONEARMY/community-platform/pull/5039) [#5071](https://github.com/ONEARMY/community-platform/pull/5071) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
-| 17 | [casa](https://github.com/rubyforgood/casa) | Multi-tenant case management for CASA child-advocacy programs (Ruby on Rails) | [#7319](https://github.com/rubyforgood/casa/pull/7319) | ![stars](https://img.shields.io/github/stars/rubyforgood/casa?style=flat-square&logo=github&color=lightgrey) |
+| 15 | [money-rails](https://github.com/RubyMoney/money-rails) | Integration of RubyMoney - Money with Rails | [#790](https://github.com/RubyMoney/money-rails/pull/790) | ![stars](https://img.shields.io/github/stars/RubyMoney/money-rails?style=flat-square&logo=github&color=lightgrey) |
+| 16 | [Kepler](https://github.com/sustainable-computing-io/kepler) | Energy use per Kubernetes pod and container, as Prometheus metrics | [#2584](https://github.com/sustainable-computing-io/kepler/pull/2584) [#2591](https://github.com/sustainable-computing-io/kepler/pull/2591) [#2592](https://github.com/sustainable-computing-io/kepler/pull/2592) [#2641](https://github.com/sustainable-computing-io/kepler/pull/2641) [#2709](https://github.com/sustainable-computing-io/kepler/pull/2709) | ![stars](https://img.shields.io/github/stars/sustainable-computing-io/kepler?style=flat-square&logo=github&color=lightgrey) |
+| 17 | [community-platform](https://github.com/ONEARMY/community-platform) | Precious Plastic community platform (React, TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946) [#4950](https://github.com/ONEARMY/community-platform/pull/4950) [#4954](https://github.com/ONEARMY/community-platform/pull/4954) [#5039](https://github.com/ONEARMY/community-platform/pull/5039) [#5071](https://github.com/ONEARMY/community-platform/pull/5071) [#5125](https://github.com/ONEARMY/community-platform/pull/5125) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
+| 18 | [casa](https://github.com/rubyforgood/casa) | Multi-tenant case management for CASA child-advocacy programs (Ruby on Rails) | [#7319](https://github.com/rubyforgood/casa/pull/7319) | ![stars](https://img.shields.io/github/stars/rubyforgood/casa?style=flat-square&logo=github&color=lightgrey) |
 <!-- contrib:end -->
 
 ### Fixes that landed through another contributor
@@ -127,7 +129,7 @@ A fix of mine merged into another contributor's branch of a project. It is not c
 <!-- landed:end -->
 
 <!-- open:start -->
-Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580), [chatwoot #16388](https://github.com/chatwoot/chatwoot/pull/16388) and [19 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
+Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580), [chatwoot #16388](https://github.com/chatwoot/chatwoot/pull/16388) and [18 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
 <!-- open:end -->
 
 ---
@@ -145,12 +147,12 @@ My merged work is indexed in the [XERJ Corpus Hub](https://hub.xerj.org/contribu
 Production bugs, written as stories with the measured fix.
 
 <!-- writing:start -->
+- [What Claude Code’s Worktree Isolation Actually Isolates](https://medium.com/@aryan0deshmukh/what-claude-codes-worktree-isolation-actually-isolates-b37008a953de): A lock that lasts as long as the session
 - [A Worktree Is Not a Cheaper Clone](https://medium.com/@aryan0deshmukh/a-worktree-is-not-a-cheaper-clone-032c921cd500): One branch lives in one place
 - [size-4 Is Not 16 Pixels](https://medium.com/@aryan0deshmukh/size-4-is-not-16-pixels-58d69e9c15f1): The compiled CSS was byte-identical at every spacing value. The icon still rendered 20px instead of 16px.
 - [The Line git blame Can’t See](https://medium.com/@aryan0deshmukh/the-line-git-blame-cant-see-b151afd654f1): git blame tells you who touched a line last. For a line that’s already been deleted, it has no answer at all.
 - [The Fix That Only Reached Half the Server](https://medium.com/@aryan0deshmukh/the-fix-that-only-reached-half-the-server-942aeb0665ac): We fixed a config file, restarted the app and watched one feature recover. The other kept failing for a day and a half.
 - [The Restart Command That Only Worked When a Human Typed It](https://medium.com/@aryan0deshmukh/the-restart-command-that-only-worked-when-a-human-typed-it-941d30319d22): A supervisor noticed the crash, ran the restart and failed every time. The command was right. The shell it ran in was not.
-- [The Water That Flowed Backwards](https://medium.com/@aryan0deshmukh/the-water-that-flowed-backwards-2a7d6bb04c7c): What the meters actually report
 <!-- writing:end -->
 
 ## Get in touch
