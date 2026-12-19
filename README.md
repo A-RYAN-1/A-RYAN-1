@@ -52,7 +52,8 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 
 - Failure: the `clocks` and `clockms` units printed `000ms` for -3600 seconds because negatives took the under-one-second branch, and the Go duration validator rejected `1h30m` while accepting `abc5s` (issue #137878).
 - Fix: negatives are formatted by magnitude with an "ago" suffix, like the sibling formats, and the validator uses an anchored pattern that fails in linear time. A review of my own diff showed that tightening the neighbouring Grafana validator would break `now-5m` in the time picker, so that matching stayed and a test pins it.
-- Result: 13 new tests fail on the base; merged in 27 days after the maintainer's two notes (a real timing assertion) and the owning team's approval, +87 -5 over 4 files. [PR #137887](https://github.com/grafana/grafana/pull/137887)
+- Result: 13 new tests fail on the base; merged in 27 days after the maintainer's two notes (a real timing assertion) and the owning team's approval, +87 -5 over 4 files. [PR #137887](https://github.com/grafana/grafana/pull/137887) [PR #137887](https://github.com/grafana/grafana/pull/137887)
+
 ### rclone: the mount's background downloader limits are now flags
 
 - Failure: streaming audio from a mount with `--vfs-cache-mode full` stopped and restarted its download thread every few seconds, because a 5 second idle limit and a 10 error limit were hard-coded in the downloader (issue #10148); a broken backend could also freeze a mount for minutes.
@@ -128,7 +129,7 @@ A fix of mine merged into another contributor's branch of a project. It is not c
 <!-- landed:end -->
 
 <!-- open:start -->
-Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [grafana #140807 (+1)](https://github.com/grafana/grafana/pull/140807), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580) and [19 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
+Open now: [ollama #19363](https://github.com/ollama/ollama/pull/19363), [next.js #101804 (+1)](https://github.com/vercel/next.js/pull/101804), [grafana #140807 (+1)](https://github.com/grafana/grafana/pull/140807), [litellm #50038 (+1)](https://github.com/BerriAI/litellm/pull/50038), [rclone #10183](https://github.com/rclone/rclone/pull/10183), [cobra #2580](https://github.com/spf13/cobra/pull/2580) and [21 more](https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3AA-RYAN-1+-user%3AA-RYAN-1).
 <!-- open:end -->
 
 ---
