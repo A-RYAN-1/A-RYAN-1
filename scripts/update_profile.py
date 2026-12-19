@@ -21,7 +21,7 @@ from xml.etree import ElementTree
 ME = "A-RYAN-1"
 LEETCODE = "DarKKKKKnight"
 MEDIUM_FEED = "https://medium.com/feed/@aryan0deshmukh"
-MAX_POSTS_LISTED = 6
+MAX_POSTS_LISTED = 10
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
@@ -32,6 +32,11 @@ WHAT = {
     "hluk/CopyQ": ("CopyQ", "Clipboard manager with advanced features (C++, Qt)"),
     "actualbudget/actual": ("actual", "Local-first personal finance and budgeting app (TypeScript)"),
     "ONEARMY/community-platform": ("community-platform", "Precious Plastic community platform (React, TypeScript)"),
+    "podman-container-tools/podman": ("podman", "A tool for managing OCI containers and pods"),
+    "grafana/grafana": ("grafana", "Observability and data visualization platform"),
+    "rclone/rclone": ("rclone", "rsync for cloud storage: Google Drive, S3, Dropbox, Backblaze B2 and more"),
+    "pingcap/tidb": ("tidb", "SQL database built for agentic workloads that grow unpredictably, with ACID guarantees"),
+    "concourse/concourse": ("concourse", "Container-based automation system written in Go, mostly used for CI/CD"),
     "rubyforgood/casa": ("casa", "Multi-tenant case management for CASA child-advocacy programs (Ruby on Rails)"),
 }
 THEMES = {
@@ -214,19 +219,40 @@ def display(repo, info):
     if repo in WHAT:
         return WHAT[repo]
     desc = (info.get("description") or "").strip()
-    if len(desc) > 90:
-        desc = desc[:87].rsplit(" ", 1)[0] + "..."
+    first = re.match(r"(.+?[.!?])(\s|$)", desc)
+    if first:
+        desc = first.group(1)
+    desc = desc.rstrip(".")
+    if len(desc) > 95:
+        print(f"LONG DESCRIPTION: {repo}: add a short line to WHAT")
+        desc = desc[:95].rsplit(" ", 1)[0]
     return repo.split("/")[1], desc
 
 
-def pr_table(prs, info):
-    rows = ["| # | Project | What it is | Merged PRs | Stars |", "|---|---|---|---|---|"]
-    for i, (repo, nums) in enumerate(ranked(prs, info), 1):
+VISIBLE_PROJECTS = 10
+
+
+def _rows(items, prs, info):
+    rows = ["| Project | What it is | Merged PRs |", "|---|---|---|"]
+    for repo, nums in items:
         name, desc = display(repo, info[repo])
-        links = " ".join(f"[#{n}](https://github.com/{repo}/pull/{n})" for n in nums)
+        if len(nums) <= 2:
+            links = " ".join(f"[#{n}](https://github.com/{repo}/pull/{n})" for n in nums)
+        else:
+            links = f"[{len(nums)} PRs](https://github.com/{repo}/pulls?q=is%3Apr+is%3Amerged+author%3A{ME})"
         badge = f"![stars](https://img.shields.io/github/stars/{repo}?style=flat-square&logo=github&color=lightgrey)"
-        rows.append(f"| {i} | [{name}](https://github.com/{repo}) | {desc} | {links} | {badge} |")
+        rows.append(f"| **[{name}](https://github.com/{repo})**<br>{badge} | {desc} | {links} |")
     return "\n".join(rows)
+
+
+def pr_table(prs, info):
+    items = ranked(prs, info)
+    out = _rows(items[:VISIBLE_PROJECTS], prs, info)
+    rest = items[VISIBLE_PROJECTS:]
+    if rest:
+        out += (f"\n\n<details>\n<summary>Show {len(rest)} more projects</summary>\n\n"
+                + _rows(rest, prs, info) + "\n\n</details>")
+    return out
 
 
 def logo_row(prs, info):
@@ -262,6 +288,18 @@ def prs_links(repo, nums):
                      for i, n in enumerate(nums))
 
 
+def card(body):
+    """A story file is a title line plus Problem, Fix and Result paragraphs. The old bullet form
+    (- Failure / - Fix / - Result) is turned into the same quote card."""
+    body = body.replace(chr(13) + chr(10), chr(10))
+    body = re.sub(r"^- Failure: ", "> **Problem.** ", body, flags=re.M)
+    body = re.sub(r"^- Fix: ", "> **Fix.** ", body, flags=re.M)
+    body = re.sub(r"^- Result: ", "> **Result.** ", body, flags=re.M)
+    lines = body.split(chr(10))
+    paras = [ln for ln in lines[1:] if ln.startswith("> ")]
+    return lines[0] + chr(10) * 2 + (chr(10) + ">" + chr(10)).join(paras)
+
+
 def fixes_block(prs, info):
     """Top 3 repos by live stars that have a story file in stories/. Reports higher-starred repos without one."""
     chosen, missing = [], []
@@ -274,7 +312,8 @@ def fixes_block(prs, info):
             missing.append(repo)
     out = []
     for repo, nums, body in chosen:
-        body = re.sub(r"^(- Result: .*)$", lambda m: m.group(1) + " " + prs_links(repo, nums), body, flags=re.M)
+        body = card(body)
+        body = re.sub(r"^(> \*\*Result\.\*\* .*)$", lambda m: m.group(1) + " " + prs_links(repo, nums), body, flags=re.M)
         out.append(body)
     for repo in missing:
         print(f"MISSING STORY: {repo} ranks in the top 3 by stars but has no stories/{repo.replace('/', '__')}.md")
@@ -328,9 +367,12 @@ def medium_posts():
 def writing_list(posts):
     lines = []
     for title, link, sub in posts[:MAX_POSTS_LISTED]:
-        if len(sub) > 150:
-            cut = sub[:150]
-            sub = (cut[: cut.rfind(" ")] if " " in cut else cut).rstrip(",;:") + "..."
+        first = re.match(r"(.+?[.!?])(\s|$)", sub)
+        if first:
+            sub = first.group(1)
+        if len(sub) > 95:
+            cut = sub[:95]
+            sub = (cut[: cut.rfind(" ")] if " " in cut else cut).rstrip(",;:.") + "..."
         lines.append(f"- [{title}]({link})" + (f": {sub}" if sub else ""))
     return "\n".join(lines)
 
