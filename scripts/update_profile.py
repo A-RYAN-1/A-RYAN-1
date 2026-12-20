@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Refresh the live parts of the profile: assets/numbers-*.svg, assets/leetcode-*.svg,
-the generated blocks of README.md (numbers alt text, logo row, contributions table, open-PR line (links to the PRs), selected-fixes stories (stories/*.md, top 3 by stars),
-XERJ Corpus Hub section,
-writing list from the Medium feed).
+assets/achievement-*.svg, and the generated blocks of README.md (numbers alt text, logo row,
+contributions table, selected-fixes stories (stories/*.md, top 3 by stars), achievements cards,
+writing table from the Medium feed).
 Standard library only. Needs GITHUB_TOKEN or GH_TOKEN (or `gh auth token`) for GitHub; LeetCode is public.
 Run by .github/workflows/update-profile.yml every day, or by hand from the repo root."""
 import json
@@ -16,24 +16,51 @@ import urllib.error
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
+from email.utils import parsedate_to_datetime
 from xml.etree import ElementTree
 
 ME = "A-RYAN-1"
 LEETCODE = "DarKKKKKnight"
 MEDIUM_FEED = "https://medium.com/feed/@aryan0deshmukh"
-MAX_POSTS_LISTED = 6
+MAX_POSTS_LISTED = 10
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 SKIP_OWNERS = {ME.lower()}
+# One line per project, one format: what it does (main language). A merged repo missing here is reported.
 WHAT = {
-    "sustainable-computing-io/kepler": ("Kepler", "Energy use per Kubernetes pod and container, as Prometheus metrics"),
-    "prometheus-operator/prometheus-operator": ("Prometheus Operator", "Kubernetes operator for Prometheus and Alertmanager"),
-    "hluk/CopyQ": ("CopyQ", "Clipboard manager with advanced features (C++, Qt)"),
-    "actualbudget/actual": ("actual", "Local-first personal finance and budgeting app (TypeScript)"),
-    "ONEARMY/community-platform": ("community-platform", "Precious Plastic community platform (React, TypeScript)"),
-    "rubyforgood/casa": ("casa", "Multi-tenant case management for CASA child-advocacy programs (Ruby on Rails)"),
+    "grafana/grafana": ("grafana", "Dashboards for metrics, logs and traces (Go)"),
+    "rclone/rclone": ("rclone", "Sync and mount any cloud storage (Go)"),
+    "pingcap/tidb": ("tidb", "Distributed SQL database compatible with MySQL (Go)"),
+    "podman-container-tools/podman": ("podman", "Daemonless tool for running containers and pods (Go)"),
+    "actualbudget/actual": ("actual", "Local-first personal budgeting app (TypeScript)"),
+    "cert-manager/cert-manager": ("cert-manager", "Issues and renews TLS certificates in Kubernetes (Go)"),
+    "rook/rook": ("rook", "Runs Ceph storage on Kubernetes (Go)"),
+    "hluk/CopyQ": ("CopyQ", "Clipboard manager with history and scripting (C++)"),
+    "invoiceninja/invoiceninja": ("invoiceninja", "Invoicing, quotes and time tracking (PHP)"),
+    "prometheus-operator/prometheus-operator": ("Prometheus Operator", "Runs Prometheus and Alertmanager on Kubernetes (Go)"),
+    "kubernetes-sigs/external-dns": ("external-dns", "Syncs Kubernetes services to DNS providers (Go)"),
+    "concourse/concourse": ("concourse", "Container-based CI/CD pipelines (Go)"),
+    "vektra/mockery": ("mockery", "Generates mocks from Go interfaces (Go)"),
+    "tortoise/tortoise-orm": ("tortoise-orm", "Async ORM with relations (Python)"),
+    "RubyMoney/money-rails": ("money-rails", "Money and currency fields for Rails (Ruby)"),
+    "sustainable-computing-io/kepler": ("Kepler", "Per-pod energy use as Prometheus metrics (Go)"),
+    "ONEARMY/community-platform": ("community-platform", "Community site for Precious Plastic (TypeScript)"),
+    "rubyforgood/casa": ("casa", "Case management for CASA volunteers (Ruby)"),
 }
+# One line per post for the Writing table; a post missing here uses the first sentence of its subtitle.
+ONE_LINE = {
+    "What Claude Code's Worktree Isolation Actually Isolates": "A lock that lasts as long as the session.",
+    "A Worktree Is Not a Cheaper Clone": "One branch lives in one place.",
+    "size-4 Is Not 16 Pixels": "Byte-identical CSS, yet the icon rendered 20px, not 16px.",
+    "The Line git blame Can't See": "git blame has no answer for a line that is already deleted.",
+    "The Fix That Only Reached Half the Server": "One feature recovered; the other stayed down a day and a half.",
+    "The Restart Command That Only Worked When a Human Typed It": "The command was right; the shell it ran in was not.",
+    "The Water That Flowed Backwards": "One line of Go made water meters report negative use.",
+}
+JOSH_BLOG = dict(url="https://blog.joshsoftware.com/2026/12/02/the-water-that-flowed-backwards/",
+                 title="Josh Software blog", line="The Water That Flowed Backwards",
+                 note="Selected for the company engineering blog, 2 Dec 2026")
 THEMES = {
     "light": dict(bg1="#f6f8fa", bg2="#e6edf7", ink="#0d1117", mut="#57606a", acc="#0969da", acc2="#8250df", card="#ffffff", line="#d0d7de",
                   lv=["#ebedf0", "#b6d4fb", "#6aa7f0", "#2f7fe0", "#0a4fa8"], easy="#1a7f37", medium="#bf8700", hard="#cf222e"),
@@ -88,7 +115,7 @@ def merged_prs(tok):
 
     Merged PRs into other people's own repositories count. A PR merged into somebody's fork
     (a fix handed to another contributor's branch) is not a merged contribution; it is
-    returned separately and shown in its own section until the upstream PR lands.
+    returned separately and not shown.
     """
     out = defaultdict(list)
     titles = {}
@@ -110,52 +137,6 @@ def merged_prs(tok):
         else:
             counted[repo] = sorted(nums)
     return counted, sorted(via)
-
-
-def landed_status(up, tok):
-    """Plain-word state of the upstream PR a fork-merged fix was handed to, and whether our commit is in it."""
-    repo, num = up.split("#")
-    pr = gh_get(f"/repos/{repo}/pulls/{num}", tok)
-    if pr.get("merged_at"):
-        commits = gh_get(f"/repos/{repo}/pulls/{num}/commits?per_page=100", tok)
-        ours = any((c.get("author") or {}).get("login") == ME for c in commits)
-        sha = (pr.get("merge_commit_sha") or "")[:7]
-        return (f"landed in main ([{sha}](https://github.com/{repo}/commit/{pr['merge_commit_sha']}))" if ours
-                else "merged without our commit")
-    return "in review" if pr["state"] == "open" else "closed unmerged"
-
-
-def landed_block(via, tok):
-    """Fixes merged into another contributor's fork, with where the upstream PR stands. Not counted as merged PRs."""
-    if not via:
-        return ""
-    mapping = json.loads((ROOT / "data" / "landed.json").read_text(encoding="utf-8"))
-    rows = ["| Our fix | Handed to | Upstream PR | Status |", "|---|---|---|---|"]
-    for repo, n, title in via:
-        up = mapping.get(f"{repo}#{n}")
-        if not up:
-            print(f"MISSING landed.json entry for {repo}#{n}")
-            continue
-        ur, un = up.split("#")
-        rows.append(f"| {title} | [{repo}#{n}](https://github.com/{repo}/pull/{n}) | "
-                    f"[{ur}#{un}](https://github.com/{ur}/pull/{un}) | {landed_status(up, tok)} |")
-    return chr(10).join(rows) if len(rows) > 2 else ""
-
-
-def open_prs(tok):
-    """{repo: [pr numbers]} for open, non-draft PRs of ours in other people's repos."""
-    out = defaultdict(list)
-    page = 1
-    while True:
-        d = gh_get(f"/search/issues?q=author:{ME}+is:pr+is:open+draft:false&per_page=100&page={page}", tok)
-        for it in d["items"]:
-            repo = it["repository_url"].split("/repos/")[1]
-            if repo.split("/")[0].lower() not in SKIP_OWNERS and not it.get("draft"):
-                out[repo].append(it["number"])
-        if len(d["items"]) < 100:
-            break
-        page += 1
-    return {r: sorted(n) for r, n in out.items()}
 
 
 def live_projects(tok):
@@ -213,6 +194,7 @@ def ranked(prs, info):
 def display(repo, info):
     if repo in WHAT:
         return WHAT[repo]
+    print(f"MISSING WHAT: add a one-line entry for {repo} to WHAT")
     desc = (info.get("description") or "").strip()
     if len(desc) > 90:
         desc = desc[:87].rsplit(" ", 1)[0] + "..."
@@ -223,7 +205,7 @@ def pr_table(prs, info):
     rows = ["| # | Project | What it is | Merged PRs | Stars |", "|---|---|---|---|---|"]
     for i, (repo, nums) in enumerate(ranked(prs, info), 1):
         name, desc = display(repo, info[repo])
-        links = " ".join(f"[#{n}](https://github.com/{repo}/pull/{n})" for n in nums)
+        links = ", ".join(f"[#{n}](https://github.com/{repo}/pull/{n})" for n in nums)
         badge = f"![stars](https://img.shields.io/github/stars/{repo}?style=flat-square&logo=github&color=lightgrey)"
         rows.append(f"| {i} | [{name}](https://github.com/{repo}) | {desc} | {links} | {badge} |")
     return "\n".join(rows)
@@ -237,24 +219,6 @@ def logo_row(prs, info):
         out.append(f'  <a href="https://github.com/{repo}"><img src="https://github.com/{owner}.png?size=64" width="48" height="48" alt="{name}" title="{name}"></a>')
     out.append("</p>")
     return "\n".join(out)
-
-
-def open_line(open_map, info):
-    """One link per repo, straight to its newest open PR; the rest counted and linked to the search."""
-    ordered = sorted(open_map, key=lambda r: (-info[r]["stargazers_count"], r))
-    if not ordered:
-        return ""
-    parts = []
-    for repo in ordered[:6]:
-        nums = open_map[repo]
-        label = f"{display(repo, info[repo])[0]} #{nums[-1]}" + (f" (+{len(nums) - 1})" if len(nums) > 1 else "")
-        parts.append(f"[{label}](https://github.com/{repo}/pull/{nums[-1]})")
-    rest = len(ordered) - 6
-    if rest > 0:
-        q = f"https://github.com/pulls?q=is%3Apr+is%3Aopen+draft%3Afalse+author%3A{ME}+-user%3A{ME}"
-        parts.append(f"[{rest} more]({q})")
-    joined = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
-    return f"Open now: {joined}."
 
 
 def prs_links(repo, nums):
@@ -284,26 +248,56 @@ def fixes_block(prs, info):
 XERJ_URL = f"https://hub.xerj.org/contributors/{ME}"
 
 
-def xerj_block(prs):
-    """Repos indexed in the XERJ Corpus Hub, read from the contributor page title ('<repo> corpus')."""
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def xerj_repos():
+    """Repo names indexed in the XERJ Corpus Hub, read from the contributor page title ('<repo> corpus'). None if unreadable."""
     try:
         with urllib.request.urlopen(urllib.request.Request(XERJ_URL, headers={"User-Agent": "profile-updater"}), timeout=30) as r:
             page = r.read().decode("utf-8", "replace")
     except (urllib.error.URLError, OSError):
         return None
-    names = re.findall(r"<title>[^<]*?: ([^<:]+?) corpus \| XERJ Hub</title>", page)
-    if not names:
-        return None
-    links = []
-    for n in names:
-        repo = next((r for r in prs if r.split("/")[1].lower() == n.lower()), None)
-        links.append(f"[{n}](https://github.com/{repo})" if repo else n)
-    return (f"My merged work is indexed in the [XERJ Corpus Hub]({XERJ_URL}) as worked reference code for AI coding agents: "
-            + ", ".join(links) + ".")
+    return re.findall(r"<title>[^<]*?: (?:[\w.-]+/)?([^<:/]+?) (?:corpus|commit) \| XERJ Hub</title>", page) or None
+
+
+def card_svg(c, title, line, note):
+    """One achievement card, same look as the number cards."""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="600" height="150" viewBox="0 0 600 150" role="img" '
+            f'aria-label="{esc(title)}: {esc(line)}">{grad(c)}'
+            f'<rect x="6" y="6" width="588" height="138" rx="12" fill="{c["card"]}" stroke="{c["line"]}"/>'
+            f'<rect x="6" y="6" width="588" height="5" rx="2" fill="url(#a)"/>'
+            f'<text x="30" y="64" {F} font-size="34" font-weight="800" fill="{c["ink"]}">{esc(title)}</text>'
+            f'<text x="30" y="96" {F} font-size="17" font-weight="600" fill="{c["acc"]}">{esc(line)}</text>'
+            f'<text x="30" y="122" {F} font-size="13" fill="{c["mut"]}">{esc(note)}</text></svg>')
+
+
+def card_html(name, url, alt):
+    return (f'<a href="{url}"><picture>\n'
+            f'  <source media="(prefers-color-scheme: dark)" srcset="assets/achievement-{name}-dark.svg">\n'
+            f'  <img alt="{esc(alt)}" src="assets/achievement-{name}-light.svg" width="49%">\n'
+            f'</picture></a>')
+
+
+def achievements_block():
+    """Cards: XERJ Corpus Hub (live list of indexed repos; the old card stays if the hub cannot be read), Josh blog post."""
+    names = xerj_repos()
+    if names:
+        note = "Merged work indexed: " + ", ".join(names)
+        for n, c in THEMES.items():
+            (ASSETS / f"achievement-xerj-{n}.svg").write_text(
+                card_svg(c, "XERJ Corpus Hub", "Reference code for AI coding agents", note), encoding="utf-8")
+    j = JOSH_BLOG
+    for n, c in THEMES.items():
+        (ASSETS / f"achievement-josh-{n}.svg").write_text(card_svg(c, j["title"], j["line"], j["note"]), encoding="utf-8")
+    return ('<p align="center">\n'
+            + card_html("xerj", XERJ_URL, "XERJ Corpus Hub: merged work indexed as reference code for AI coding agents") + "\n"
+            + card_html("josh", j["url"], f'{j["line"]}, selected for the Josh Software company blog') + "\n</p>")
 
 
 def medium_posts():
-    """Posts from the Medium RSS feed, newest first: (title, link, subtitle). None when the feed cannot be read,
+    """Posts from the Medium RSS feed, newest first: (title, link, subtitle, published date). None when the feed cannot be read,
     so the caller keeps whatever the README already shows. The feed holds the 10 newest posts only."""
     try:
         req = urllib.request.Request(MEDIUM_FEED, headers={"User-Agent": "Mozilla/5.0 profile-refresh"})
@@ -320,19 +314,32 @@ def medium_posts():
         body = it.findtext("c:encoded", namespaces=ns) or ""
         m = re.search(r"<h4[^>]*>(.*?)</h4>", body, re.S)
         sub = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).replace("\xa0", " ").strip() if m else ""
+        try:
+            date = parsedate_to_datetime(it.findtext("pubDate") or "").strftime("%d %b %Y").lstrip("0").replace(" ", "&nbsp;")
+        except (TypeError, ValueError):
+            date = ""
         if title and link:
-            out.append((title, link, sub))
+            out.append((title, link, sub, date))
     return out or None
 
 
-def writing_list(posts):
-    lines = []
-    for title, link, sub in posts[:MAX_POSTS_LISTED]:
-        if len(sub) > 150:
-            cut = sub[:150]
-            sub = (cut[: cut.rfind(" ")] if " " in cut else cut).rstrip(",;:") + "..."
-        lines.append(f"- [{title}]({link})" + (f": {sub}" if sub else ""))
-    return "\n".join(lines)
+def one_line(title, sub):
+    key = title.replace("\u2019", "'")
+    if key in ONE_LINE:
+        return ONE_LINE[key]
+    first = re.split(r"(?<=[.!?])\s", sub, maxsplit=1)[0] if sub else ""
+    if len(first) > 90:
+        first = first[:87].rsplit(" ", 1)[0] + "..."
+    if sub:
+        print(f"MISSING ONE_LINE: add a one-line entry for {key!r}")
+    return first
+
+
+def writing_table(posts):
+    rows = ["| # | Post | In one line | Published |", "|---|---|---|---|"]
+    for i, (title, link, sub, date) in enumerate(posts[:MAX_POSTS_LISTED], 1):
+        rows.append(f"| {i} | [{title}]({link}) | {one_line(title, sub)} | {date} |")
+    return "\n".join(rows)
 
 
 def replace_block(text, name, body):
@@ -351,7 +358,7 @@ def main():
     tok = token()
     if "--check-stories" in sys.argv:
         raise SystemExit(check_stories(tok))
-    prs, via = merged_prs(tok)
+    prs, _via = merged_prs(tok)
     n_prs = sum(len(v) for v in prs.values())
     lc = leetcode()
     live = live_projects(tok)
@@ -373,21 +380,16 @@ def main():
         (ASSETS / f"leetcode-{n}.svg").write_text(leetcode_svg(c, lc), encoding="utf-8")
     alt = f"{n_prs} open-source PRs merged, {lc['total']} LeetCode problems solved, {posts} engineering posts, {live} projects live"
     text = re.sub(r'(<!-- numbers:start -->.*?<img alt=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), text, flags=re.S)
-    opened = open_prs(tok)
-    info = {r: gh_get(f"/repos/{r}", tok) for r in set(prs) | set(opened)}
+    info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
     text = replace_block(text, "logos", logo_row(prs, info))
     text = replace_block(text, "contrib", pr_table(prs, info))
-    text = replace_block(text, "open", open_line(opened, info))
     fixes, _missing = fixes_block(prs, info)
     if fixes:
         text = replace_block(text, "fixes", fixes)
-    if "<!-- landed:start -->" in text:
-        text = replace_block(text, "landed", landed_block(via, tok))
-    xerj = xerj_block(prs)
-    if xerj:
-        text = replace_block(text, "xerj", xerj)
+    if "<!-- achievements:start -->" in text:
+        text = replace_block(text, "achievements", achievements_block())
     if feed and "<!-- writing:start -->" in text:
-        text = replace_block(text, "writing", writing_list(feed))
+        text = replace_block(text, "writing", writing_table(feed))
     new = text.replace("\n", "\r\n") if "\r\n" in raw else text
     if new != raw:
         README.write_bytes(new.encode("utf-8"))
