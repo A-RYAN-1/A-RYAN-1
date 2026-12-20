@@ -44,23 +44,20 @@ I am a full stack developer with a backend focus at Josh Software in Pune, worki
 Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 
 <!-- fixes:start -->
-### Grafana: negative clock values keep their sign
-
-- Bug: `clocks` printed `000ms` for -3600 s, and the Go duration check rejected `1h30m`.
-- Fix: negatives formatted by magnitude with "ago"; an anchored, linear-time validator.
-- Result: 13 new tests fail on the base; merged in 27 days, +87 -5 over 4 files. [PR #137887](https://github.com/grafana/grafana/pull/137887)
-
-### rclone: the mount's background downloader limits are now flags
-
-- Bug: streaming from a `--vfs-cache-mode full` mount restarted its downloader every few seconds.
-- Fix: two flags for the hard-coded idle and error limits, defaults unchanged.
-- Result: two timer-based tests; merged in 21 days after one naming round. [PR #10171](https://github.com/rclone/rclone/pull/10171)
-
-### TiDB: SOUNDEX() now exists, matching MySQL byte for byte
-
-- Bug: `SELECT SOUNDEX(name)` failed with "function does not exist", open since 2017.
-- Fix: one encoder for UTF-8, Latin-1 and binary, all 256 leading bytes checked against MySQL 8.0.46.
-- Result: merged in 19 days with two approvals; the reviewer re-ran 65,792 cases. [PR #72222](https://github.com/pingcap/tidb/pull/72222)
+<table>
+<tr>
+<td align="center" valign="top" width="96"><a href="https://github.com/grafana/grafana"><img src="https://github.com/grafana.png?size=80" width="44" height="44" alt="grafana"></a><br><sub>merged</sub><br><sub><b>Dec 2026</b></sub></td>
+<td valign="top"><b>Grafana: negative clock values keep their sign</b><ul><li>The <code>clocks</code> units printed <code>000ms</code> for -3600 s, and the Go duration validator rejected <code>1h30m</code> but accepted <code>abc5s</code>.</li><li>Negatives now format by magnitude with an "ago" suffix; the validator uses an anchored, linear-time pattern.</li><li>13 new tests fail on the base; merged in 27 days with the owning team's approval, +87 -5 over 4 files. <a href="https://github.com/grafana/grafana/pull/137887">PR #137887</a></li></ul></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="96"><a href="https://github.com/rclone/rclone"><img src="https://github.com/rclone.png?size=80" width="44" height="44" alt="rclone"></a><br><sub>merged</sub><br><sub><b>Nov 2026</b></sub></td>
+<td valign="top"><b>rclone: the mount's background downloader limits are now flags</b><ul><li>Audio streamed from a <code>--vfs-cache-mode full</code> mount stopped and restarted its download thread every few seconds.</li><li>Two documented flags replace the hard-coded 5 second idle and 10 error limits, with the old values as defaults.</li><li>Two timer-based tests with <code>assert.Eventually</code>; merged in 21 days after one naming round and one approval. <a href="https://github.com/rclone/rclone/pull/10171">PR #10171</a></li></ul></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="96"><a href="https://github.com/pingcap/tidb"><img src="https://github.com/pingcap.png?size=80" width="44" height="44" alt="tidb"></a><br><sub>merged</sub><br><sub><b>Nov 2026</b></sub></td>
+<td valign="top"><b>TiDB: SOUNDEX() now exists, matching MySQL byte for byte</b><ul><li><code>SELECT SOUNDEX(name)</code> failed with "FUNCTION soundex does not exist", open since 2017, so MySQL migrations broke.</li><li>One encoder with UTF-8, Latin-1 and binary modes, scalar and vectorized, all 256 leading bytes checked against MySQL.</li><li>Merged in 19 days with two approvals; the reviewer independently re-ran 65,792 Latin-1 cases. <a href="https://github.com/pingcap/tidb/pull/72222">PR #72222</a></li></ul></td>
+</tr>
+</table>
 <!-- fixes:end -->
 
 ## Contributions

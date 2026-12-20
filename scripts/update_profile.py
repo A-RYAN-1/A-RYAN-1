@@ -222,27 +222,50 @@ def logo_row(prs, info):
 
 
 def prs_links(repo, nums):
-    return ", ".join(f"[PR #{n}](https://github.com/{repo}/pull/{n})" if i == 0 else f"[#{n}](https://github.com/{repo}/pull/{n})"
+    return ", ".join(f'<a href="https://github.com/{repo}/pull/{n}">' + ("PR " if i == 0 else "") + f"#{n}</a>"
                      for i, n in enumerate(nums))
 
 
-def fixes_block(prs, info):
-    """Top 3 repos by live stars that have a story file in stories/. Reports higher-starred repos without one."""
+def inline_html(s):
+    """Story markdown (backticks, [text](url)) to the HTML a README table cell needs."""
+    s = html.escape(s, quote=False)
+    s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+    return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
+
+
+def parse_story(text):
+    lines = [l.strip() for l in text.replace(chr(13), "").split(chr(10)) if l.strip()]
+    title = next(l[4:] for l in lines if l.startswith("### "))
+    return title, [l[2:] for l in lines if l.startswith("- ")]
+
+
+def fixes_block(prs, info, tok):
+    """Top 3 repos by live stars that have a story file in stories/, drawn as a vertical timeline (newest merge first):
+    project logo and merge month on the left, title and three bullets on the right. Reports higher-starred repos without one."""
     chosen, missing = [], []
     for repo, nums in ranked(prs, info):
         f = ROOT / "stories" / (repo.replace("/", "__") + ".md")
         if f.exists():
             if len(chosen) < 3:
-                chosen.append((repo, nums, f.read_text(encoding="utf-8").strip().replace(chr(13) + chr(10), chr(10))))
+                merged = gh_get(f"/repos/{repo}/pulls/{nums[0]}", tok).get("merged_at") or ""
+                chosen.append((merged, repo, nums, parse_story(f.read_text(encoding="utf-8"))))
         elif len(chosen) < 3:
             missing.append(repo)
-    out = []
-    for repo, nums, body in chosen:
-        body = re.sub(r"^(- Result: .*)$", lambda m: m.group(1) + " " + prs_links(repo, nums), body, flags=re.M)
-        out.append(body)
+    rows = []
+    for merged, repo, nums, (title, bullets) in sorted(chosen, reverse=True):
+        month = time.strftime("%b %Y", time.strptime(merged[:10], "%Y-%m-%d")) if merged else ""
+        items = [inline_html(b) for b in bullets]
+        if items:
+            items[-1] += " " + prs_links(repo, nums)
+        owner = repo.split("/")[0]
+        lis = "".join(f"<li>{x}</li>" for x in items)
+        rows.append(f'<tr>\n<td align="center" valign="top" width="96"><a href="https://github.com/{repo}">'
+                    f'<img src="https://github.com/{owner}.png?size=80" width="44" height="44" alt="{esc(display(repo, info[repo])[0])}"></a>'
+                    f"<br><sub>merged</sub><br><sub><b>{month}</b></sub></td>\n"
+                    f"<td valign=\"top\"><b>{inline_html(title)}</b><ul>{lis}</ul></td>\n</tr>")
     for repo in missing:
         print(f"MISSING STORY: {repo} ranks in the top 3 by stars but has no stories/{repo.replace('/', '__')}.md")
-    return (chr(10) * 2).join(out), missing
+    return ("<table>\n" + "\n".join(rows) + "\n</table>") if rows else "", missing
 
 
 XERJ_URL = f"https://hub.xerj.org/contributors/{ME}"
@@ -350,7 +373,7 @@ def check_stories(tok):
     """--check-stories: print the top-3 repos by stars that still need a story file; write nothing. Exit 1 if any."""
     prs, _via = merged_prs(tok)
     info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
-    _fixes, missing = fixes_block(prs, info)
+    _fixes, missing = fixes_block(prs, info, tok)
     return 1 if missing else 0
 
 
@@ -383,7 +406,7 @@ def main():
     info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
     text = replace_block(text, "logos", logo_row(prs, info))
     text = replace_block(text, "contrib", pr_table(prs, info))
-    fixes, _missing = fixes_block(prs, info)
+    fixes, _missing = fixes_block(prs, info, tok)
     if fixes:
         text = replace_block(text, "fixes", fixes)
     if "<!-- achievements:start -->" in text:

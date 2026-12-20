@@ -1,5 +1,5 @@
 ### Podman: a bad --format fails before anything is mounted or written
 
-- Bug: `podman mount --format=bogus` mounted the container before reporting the error.
-- Fix: `--format` validated before the engine call in four commands.
-- Result: three end-to-end specs fail on the base; merged in 3 days with two approvals.
+- `podman mount --format=bogus` mounted the container, and `generate systemd --files` wrote the unit, before failing.
+- `--format` is now validated before the engine call in `mount`, `image mount`, `generate systemd` and `system df`.
+- Three end-to-end specs fail on the base and pass on a full build; merged in 3 days with two approvals.
