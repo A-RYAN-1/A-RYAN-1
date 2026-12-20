@@ -13,9 +13,7 @@
 
 ## About
 
-I am a full stack developer with a backend focus at Josh Software in Pune, working on a production IoT water-metering and utility-billing platform. Meter readings arrive over MQTT into a Go service, a Ruby on Rails API turns them into bills and reports, a React website serves admins and a Flutter app serves residents, all on AWS. I own billing and payments, run production releases and build the reports operations uses to find faulty meters. My best stories come from production debugging, so I write them up.
-
-Joined as an intern in January 2026 and converted to full-time in six months. B.Tech in Computer Engineering (Honours in Cyber Security), CGPA 9.26.
+I am a full stack developer with a backend focus at Josh Software in Pune, working on a production IoT water-metering and utility-billing platform. Meter readings arrive over MQTT into a Go service, a Ruby on Rails API turns them into bills and reports, a React website serves admins and a Flutter app serves residents, all on AWS. I own billing and payments, run production releases and build the reports operations uses to find faulty meters.
 
 <!-- numbers:start -->
 <picture>
@@ -35,8 +33,6 @@ Joined as an intern in January 2026 and converted to full-time in six months. B.
 | **Cloud and DevOps** | ![AWS EC2, S3, SES](https://img.shields.io/badge/AWS_EC2,_S3,_SES-232F3E?style=flat-square&logo=amazonwebservices&logoColor=FF9900) ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white) ![nginx](https://img.shields.io/badge/nginx-009639?style=flat-square&logo=nginx&logoColor=white) ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black) ![systemd](https://img.shields.io/badge/systemd-30D475?style=flat-square) ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white) |
 
 ## Problem solving
-
-Mostly easy and medium problems in C++, updated daily from my [LeetCode profile](https://leetcode.com/u/DarKKKKKnight/).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/leetcode-dark.svg">
@@ -131,8 +127,6 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 <!-- achievements:end -->
 
 ## Writing
-
-Production bugs, written as stories with the measured fix.
 
 <!-- writing:start -->
 | # | Post | In one line | Published |
