@@ -18,7 +18,7 @@ I am a full stack developer with a backend focus at Josh Software in Pune, worki
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="31 open-source PRs merged, 722 LeetCode problems solved, 7 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="32 open-source PRs merged, 722 LeetCode problems solved, 7 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
@@ -95,7 +95,7 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 | 5 | [actual](https://github.com/actualbudget/actual) | Local-first personal budgeting app (TypeScript) | [#9299](https://github.com/actualbudget/actual/pull/9299) | ![stars](https://img.shields.io/github/stars/actualbudget/actual?style=flat-square&logo=github&color=lightgrey) |
 | 6 | [cert-manager](https://github.com/cert-manager/cert-manager) | Issues and renews TLS certificates in Kubernetes (Go) | [#9463](https://github.com/cert-manager/cert-manager/pull/9463) | ![stars](https://img.shields.io/github/stars/cert-manager/cert-manager?style=flat-square&logo=github&color=lightgrey) |
 | 7 | [rook](https://github.com/rook/rook) | Runs Ceph storage on Kubernetes (Go) | [#18598](https://github.com/rook/rook/pull/18598), [#18727](https://github.com/rook/rook/pull/18727) | ![stars](https://img.shields.io/github/stars/rook/rook?style=flat-square&logo=github&color=lightgrey) |
-| 8 | [CopyQ](https://github.com/hluk/CopyQ) | Clipboard manager with history and scripting (C++) | [#3732](https://github.com/hluk/CopyQ/pull/3732), [#3733](https://github.com/hluk/CopyQ/pull/3733) | ![stars](https://img.shields.io/github/stars/hluk/CopyQ?style=flat-square&logo=github&color=lightgrey) |
+| 8 | [CopyQ](https://github.com/hluk/CopyQ) | Clipboard manager with history and scripting (C++) | [#3732](https://github.com/hluk/CopyQ/pull/3732), [#3733](https://github.com/hluk/CopyQ/pull/3733), [#3846](https://github.com/hluk/CopyQ/pull/3846) | ![stars](https://img.shields.io/github/stars/hluk/CopyQ?style=flat-square&logo=github&color=lightgrey) |
 | 9 | [invoiceninja](https://github.com/invoiceninja/invoiceninja) | Invoicing, quotes and time tracking (PHP) | [#13402](https://github.com/invoiceninja/invoiceninja/pull/13402) | ![stars](https://img.shields.io/github/stars/invoiceninja/invoiceninja?style=flat-square&logo=github&color=lightgrey) |
 | 10 | [Prometheus Operator](https://github.com/prometheus-operator/prometheus-operator) | Runs Prometheus and Alertmanager on Kubernetes (Go) | [#8896](https://github.com/prometheus-operator/prometheus-operator/pull/8896), [#8897](https://github.com/prometheus-operator/prometheus-operator/pull/8897), [#8898](https://github.com/prometheus-operator/prometheus-operator/pull/8898) | ![stars](https://img.shields.io/github/stars/prometheus-operator/prometheus-operator?style=flat-square&logo=github&color=lightgrey) |
 | 11 | [external-dns](https://github.com/kubernetes-sigs/external-dns) | Syncs Kubernetes services to DNS providers (Go) | [#6827](https://github.com/kubernetes-sigs/external-dns/pull/6827) | ![stars](https://img.shields.io/github/stars/kubernetes-sigs/external-dns?style=flat-square&logo=github&color=lightgrey) |
