@@ -18,7 +18,7 @@ I am a full stack developer with a backend focus at Josh Software in Pune, worki
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="32 open-source PRs merged, 722 LeetCode problems solved, 7 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="33 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
@@ -78,6 +78,7 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
   <a href="https://github.com/concourse/concourse"><img src="https://github.com/concourse.png?size=64" width="48" height="48" alt="concourse" title="concourse"></a>
   <a href="https://github.com/vektra/mockery"><img src="https://github.com/vektra.png?size=64" width="48" height="48" alt="mockery" title="mockery"></a>
   <a href="https://github.com/tortoise/tortoise-orm"><img src="https://github.com/tortoise.png?size=64" width="48" height="48" alt="tortoise-orm" title="tortoise-orm"></a>
+  <a href="https://github.com/eclipse-paho/paho.mqtt.golang"><img src="https://github.com/eclipse-paho.png?size=64" width="48" height="48" alt="paho.mqtt.golang" title="paho.mqtt.golang"></a>
   <a href="https://github.com/RubyMoney/money-rails"><img src="https://github.com/RubyMoney.png?size=64" width="48" height="48" alt="money-rails" title="money-rails"></a>
   <a href="https://github.com/sustainable-computing-io/kepler"><img src="https://github.com/sustainable-computing-io.png?size=64" width="48" height="48" alt="Kepler" title="Kepler"></a>
   <a href="https://github.com/ONEARMY/community-platform"><img src="https://github.com/ONEARMY.png?size=64" width="48" height="48" alt="community-platform" title="community-platform"></a>
@@ -102,10 +103,11 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 | 12 | [concourse](https://github.com/concourse/concourse) | Container-based CI/CD pipelines (Go) | [#9792](https://github.com/concourse/concourse/pull/9792) | ![stars](https://img.shields.io/github/stars/concourse/concourse?style=flat-square&logo=github&color=lightgrey) |
 | 13 | [mockery](https://github.com/vektra/mockery) | Generates mocks from Go interfaces (Go) | [#1207](https://github.com/vektra/mockery/pull/1207) | ![stars](https://img.shields.io/github/stars/vektra/mockery?style=flat-square&logo=github&color=lightgrey) |
 | 14 | [tortoise-orm](https://github.com/tortoise/tortoise-orm) | Async ORM with relations (Python) | [#2387](https://github.com/tortoise/tortoise-orm/pull/2387) | ![stars](https://img.shields.io/github/stars/tortoise/tortoise-orm?style=flat-square&logo=github&color=lightgrey) |
-| 15 | [money-rails](https://github.com/RubyMoney/money-rails) | Money and currency fields for Rails (Ruby) | [#790](https://github.com/RubyMoney/money-rails/pull/790) | ![stars](https://img.shields.io/github/stars/RubyMoney/money-rails?style=flat-square&logo=github&color=lightgrey) |
-| 16 | [Kepler](https://github.com/sustainable-computing-io/kepler) | Per-pod energy use as Prometheus metrics (Go) | [#2584](https://github.com/sustainable-computing-io/kepler/pull/2584), [#2591](https://github.com/sustainable-computing-io/kepler/pull/2591), [#2592](https://github.com/sustainable-computing-io/kepler/pull/2592), [#2641](https://github.com/sustainable-computing-io/kepler/pull/2641), [#2709](https://github.com/sustainable-computing-io/kepler/pull/2709) | ![stars](https://img.shields.io/github/stars/sustainable-computing-io/kepler?style=flat-square&logo=github&color=lightgrey) |
-| 17 | [community-platform](https://github.com/ONEARMY/community-platform) | Community site for Precious Plastic (TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946), [#4950](https://github.com/ONEARMY/community-platform/pull/4950), [#4954](https://github.com/ONEARMY/community-platform/pull/4954), [#5039](https://github.com/ONEARMY/community-platform/pull/5039), [#5071](https://github.com/ONEARMY/community-platform/pull/5071), [#5125](https://github.com/ONEARMY/community-platform/pull/5125) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
-| 18 | [casa](https://github.com/rubyforgood/casa) | Case management for CASA volunteers (Ruby) | [#7319](https://github.com/rubyforgood/casa/pull/7319) | ![stars](https://img.shields.io/github/stars/rubyforgood/casa?style=flat-square&logo=github&color=lightgrey) |
+| 15 | [paho.mqtt.golang](https://github.com/eclipse-paho/paho.mqtt.golang) |  | [#818](https://github.com/eclipse-paho/paho.mqtt.golang/pull/818) | ![stars](https://img.shields.io/github/stars/eclipse-paho/paho.mqtt.golang?style=flat-square&logo=github&color=lightgrey) |
+| 16 | [money-rails](https://github.com/RubyMoney/money-rails) | Money and currency fields for Rails (Ruby) | [#790](https://github.com/RubyMoney/money-rails/pull/790) | ![stars](https://img.shields.io/github/stars/RubyMoney/money-rails?style=flat-square&logo=github&color=lightgrey) |
+| 17 | [Kepler](https://github.com/sustainable-computing-io/kepler) | Per-pod energy use as Prometheus metrics (Go) | [#2584](https://github.com/sustainable-computing-io/kepler/pull/2584), [#2591](https://github.com/sustainable-computing-io/kepler/pull/2591), [#2592](https://github.com/sustainable-computing-io/kepler/pull/2592), [#2641](https://github.com/sustainable-computing-io/kepler/pull/2641), [#2709](https://github.com/sustainable-computing-io/kepler/pull/2709) | ![stars](https://img.shields.io/github/stars/sustainable-computing-io/kepler?style=flat-square&logo=github&color=lightgrey) |
+| 18 | [community-platform](https://github.com/ONEARMY/community-platform) | Community site for Precious Plastic (TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946), [#4950](https://github.com/ONEARMY/community-platform/pull/4950), [#4954](https://github.com/ONEARMY/community-platform/pull/4954), [#5039](https://github.com/ONEARMY/community-platform/pull/5039), [#5071](https://github.com/ONEARMY/community-platform/pull/5071), [#5125](https://github.com/ONEARMY/community-platform/pull/5125) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
+| 19 | [casa](https://github.com/rubyforgood/casa) | Case management for CASA volunteers (Ruby) | [#7319](https://github.com/rubyforgood/casa/pull/7319) | ![stars](https://img.shields.io/github/stars/rubyforgood/casa?style=flat-square&logo=github&color=lightgrey) |
 <!-- contrib:end -->
 
 ## Achievements
@@ -128,11 +130,12 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 <!-- writing:start -->
 | # | Post | In one line | Published |
 |---|---|---|---|
-| 1 | [What Claude Code’s Worktree Isolation Actually Isolates](https://medium.com/@aryan0deshmukh/what-claude-codes-worktree-isolation-actually-isolates-b37008a953de) | A lock that lasts as long as the session. | 15&nbsp;Dec&nbsp;2026 |
-| 2 | [A Worktree Is Not a Cheaper Clone](https://medium.com/@aryan0deshmukh/a-worktree-is-not-a-cheaper-clone-032c921cd500) | One branch lives in one place. | 1&nbsp;Dec&nbsp;2026 |
-| 3 | [size-4 Is Not 16 Pixels](https://medium.com/@aryan0deshmukh/size-4-is-not-16-pixels-58d69e9c15f1) | Byte-identical CSS, yet the icon rendered 20px, not 16px. | 15&nbsp;Nov&nbsp;2026 |
-| 4 | [The Line git blame Can’t See](https://medium.com/@aryan0deshmukh/the-line-git-blame-cant-see-b151afd654f1) | git blame has no answer for a line that is already deleted. | 1&nbsp;Nov&nbsp;2026 |
-| 5 | [The Fix That Only Reached Half the Server](https://medium.com/@aryan0deshmukh/the-fix-that-only-reached-half-the-server-942aeb0665ac) | One feature recovered; the other stayed down a day and a half. | 15&nbsp;Oct&nbsp;2026 |
-| 6 | [The Restart Command That Only Worked When a Human Typed It](https://medium.com/@aryan0deshmukh/the-restart-command-that-only-worked-when-a-human-typed-it-941d30319d22) | The command was right; the shell it ran in was not. | 1&nbsp;Oct&nbsp;2026 |
-| 7 | [The Water That Flowed Backwards](https://medium.com/@aryan0deshmukh/the-water-that-flowed-backwards-2a7d6bb04c7c) | One line of Go made water meters report negative use. | 30&nbsp;Sep&nbsp;2026 |
+| 1 | [Claude’s 2x Has a Trap](https://medium.com/@aryan0deshmukh/claudes-2x-has-a-trap-e4707a44bc13) | Double usage until Jan 3, plus one free reset that is worth an hour or most of a week. | 22&nbsp;Dec&nbsp;2026 |
+| 2 | [What Claude Code’s Worktree Isolation Actually Isolates](https://medium.com/@aryan0deshmukh/what-claude-codes-worktree-isolation-actually-isolates-b37008a953de) | A lock that lasts as long as the session. | 15&nbsp;Dec&nbsp;2026 |
+| 3 | [A Worktree Is Not a Cheaper Clone](https://medium.com/@aryan0deshmukh/a-worktree-is-not-a-cheaper-clone-032c921cd500) | One branch lives in one place. | 1&nbsp;Dec&nbsp;2026 |
+| 4 | [size-4 Is Not 16 Pixels](https://medium.com/@aryan0deshmukh/size-4-is-not-16-pixels-58d69e9c15f1) | Byte-identical CSS, yet the icon rendered 20px, not 16px. | 15&nbsp;Nov&nbsp;2026 |
+| 5 | [The Line git blame Can’t See](https://medium.com/@aryan0deshmukh/the-line-git-blame-cant-see-b151afd654f1) | git blame has no answer for a line that is already deleted. | 1&nbsp;Nov&nbsp;2026 |
+| 6 | [The Fix That Only Reached Half the Server](https://medium.com/@aryan0deshmukh/the-fix-that-only-reached-half-the-server-942aeb0665ac) | One feature recovered; the other stayed down a day and a half. | 15&nbsp;Oct&nbsp;2026 |
+| 7 | [The Restart Command That Only Worked When a Human Typed It](https://medium.com/@aryan0deshmukh/the-restart-command-that-only-worked-when-a-human-typed-it-941d30319d22) | The command was right; the shell it ran in was not. | 1&nbsp;Oct&nbsp;2026 |
+| 8 | [The Water That Flowed Backwards](https://medium.com/@aryan0deshmukh/the-water-that-flowed-backwards-2a7d6bb04c7c) | One line of Go made water meters report negative use. | 30&nbsp;Sep&nbsp;2026 |
 <!-- writing:end -->
