@@ -42,6 +42,7 @@ WHAT = {
     "kubernetes-sigs/external-dns": ("external-dns", "Syncs Kubernetes services to DNS providers (Go)"),
     "concourse/concourse": ("concourse", "Container-based CI/CD pipelines (Go)"),
     "vektra/mockery": ("mockery", "Generates mocks from Go interfaces (Go)"),
+    "eclipse-paho/paho.mqtt.golang": ("paho.mqtt.golang", "MQTT client that publishes and subscribes through a broker (Go)"),
     "tortoise/tortoise-orm": ("tortoise-orm", "Async ORM with relations (Python)"),
     "RubyMoney/money-rails": ("money-rails", "Money and currency fields for Rails (Ruby)"),
     "sustainable-computing-io/kepler": ("Kepler", "Per-pod energy use as Prometheus metrics (Go)"),
@@ -198,7 +199,8 @@ def display(repo, info):
     desc = (info.get("description") or "").strip()
     if len(desc) > 90:
         desc = desc[:87].rsplit(" ", 1)[0] + "..."
-    return repo.split("/")[1], desc
+    # never publish an empty cell: some upstreams have no description at all
+    return repo.split("/")[1], desc or f"Open-source {info.get('language') or 'software'} project"
 
 
 def pr_table(prs, info):
@@ -370,11 +372,14 @@ def replace_block(text, name, body):
 
 
 def check_stories(tok):
-    """--check-stories: print the top-3 repos by stars that still need a story file; write nothing. Exit 1 if any."""
+    """--check-stories: print merged repos without a WHAT line and top-3 repos by stars without a story; write nothing. Exit 1 if any."""
     prs, _via = merged_prs(tok)
     info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
+    unwritten = [r for r in prs if r not in WHAT]
+    for r in unwritten:
+        display(r, info[r])
     _fixes, missing = fixes_block(prs, info, tok)
-    return 1 if missing else 0
+    return 1 if missing or unwritten else 0
 
 
 def main():
