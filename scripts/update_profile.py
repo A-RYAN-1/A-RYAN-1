@@ -27,28 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 SKIP_OWNERS = {ME.lower()}
-# One line per project, one format: what it does (main language). A merged repo missing here is not published.
-WHAT = {
-    "grafana/grafana": ("grafana", "Dashboards for metrics, logs and traces (Go)"),
-    "rclone/rclone": ("rclone", "Sync and mount any cloud storage (Go)"),
-    "pingcap/tidb": ("tidb", "Distributed SQL database compatible with MySQL (Go)"),
-    "podman-container-tools/podman": ("podman", "Daemonless tool for running containers and pods (Go)"),
-    "actualbudget/actual": ("actual", "Local-first personal budgeting app (TypeScript)"),
-    "cert-manager/cert-manager": ("cert-manager", "Issues and renews TLS certificates in Kubernetes (Go)"),
-    "rook/rook": ("rook", "Runs Ceph storage on Kubernetes (Go)"),
-    "hluk/CopyQ": ("CopyQ", "Clipboard manager with history and scripting (C++)"),
-    "invoiceninja/invoiceninja": ("invoiceninja", "Invoicing, quotes and time tracking (PHP)"),
-    "prometheus-operator/prometheus-operator": ("Prometheus Operator", "Runs Prometheus and Alertmanager on Kubernetes (Go)"),
-    "kubernetes-sigs/external-dns": ("external-dns", "Syncs Kubernetes services to DNS providers (Go)"),
-    "concourse/concourse": ("concourse", "Container-based CI/CD pipelines (Go)"),
-    "vektra/mockery": ("mockery", "Generates mocks from Go interfaces (Go)"),
-    "eclipse-paho/paho.mqtt.golang": ("paho.mqtt.golang", "MQTT client that publishes and subscribes through a broker (Go)"),
-    "tortoise/tortoise-orm": ("tortoise-orm", "Async ORM with relations (Python)"),
-    "RubyMoney/money-rails": ("money-rails", "Money and currency fields for Rails (Ruby)"),
-    "sustainable-computing-io/kepler": ("Kepler", "Per-pod energy use as Prometheus metrics (Go)"),
-    "ONEARMY/community-platform": ("community-platform", "Community site for Precious Plastic (TypeScript)"),
-    "rubyforgood/casa": ("casa", "Case management for CASA volunteers (Ruby)"),
-}
+# One line per project (data/what.json: repo -> [name, what it does (main language)]), shared with the oss site.
+# A merged repo missing there is not published.
+WHAT = json.loads((ROOT / "data" / "what.json").read_text(encoding="utf-8"))
 # One line per post for the Writing table; a post missing here uses the first sentence of its subtitle.
 ONE_LINE = {
     "What Claude Code's Worktree Isolation Actually Isolates": "A lock that lasts as long as the session.",
