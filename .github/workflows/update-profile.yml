@@ -29,3 +29,8 @@ jobs:
             git commit -m "profile: refresh live stats"
             git push
           fi
+      # runs after the commit: the rest of the profile still refreshes, and the failed run sends an email
+      - name: Fail if a merged repo has no line yet
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_profile.py --check-what

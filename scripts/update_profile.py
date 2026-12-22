@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 SKIP_OWNERS = {ME.lower()}
-# One line per project, one format: what it does (main language). A merged repo missing here is reported.
+# One line per project, one format: what it does (main language). A merged repo missing here is not published.
 WHAT = {
     "grafana/grafana": ("grafana", "Dashboards for metrics, logs and traces (Go)"),
     "rclone/rclone": ("rclone", "Sync and mount any cloud storage (Go)"),
@@ -192,15 +192,15 @@ def ranked(prs, info):
     return sorted(prs.items(), key=lambda kv: (-info[kv[0]]["stargazers_count"], kv[0]))
 
 
+def written(prs):
+    """Only repos with a WHAT line are published. A new one stays off every generated part until its line is written."""
+    for repo in sorted(set(prs) - set(WHAT)):
+        print(f"MISSING WHAT: add a one-line entry for {repo} to WHAT")
+    return {r: n for r, n in prs.items() if r in WHAT}
+
+
 def display(repo, info):
-    if repo in WHAT:
-        return WHAT[repo]
-    print(f"MISSING WHAT: add a one-line entry for {repo} to WHAT")
-    desc = (info.get("description") or "").strip()
-    if len(desc) > 90:
-        desc = desc[:87].rsplit(" ", 1)[0] + "..."
-    # never publish an empty cell: some upstreams have no description at all
-    return repo.split("/")[1], desc or f"Open-source {info.get('language') or 'software'} project"
+    return WHAT[repo]
 
 
 def pr_table(prs, info):
@@ -374,19 +374,21 @@ def replace_block(text, name, body):
 def check_stories(tok):
     """--check-stories: print merged repos without a WHAT line and top-3 repos by stars without a story; write nothing. Exit 1 if any."""
     prs, _via = merged_prs(tok)
-    info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
-    unwritten = [r for r in prs if r not in WHAT]
-    for r in unwritten:
-        display(r, info[r])
-    _fixes, missing = fixes_block(prs, info, tok)
-    return 1 if missing or unwritten else 0
+    ready = written(prs)
+    info = {r: gh_get(f"/repos/{r}", tok) for r in ready}
+    _fixes, missing = fixes_block(ready, info, tok)
+    return 1 if missing or len(ready) < len(prs) else 0
 
 
 def main():
     tok = token()
     if "--check-stories" in sys.argv:
         raise SystemExit(check_stories(tok))
+    if "--check-what" in sys.argv:
+        prs, _via = merged_prs(tok)
+        raise SystemExit(1 if len(written(prs)) < len(prs) else 0)
     prs, _via = merged_prs(tok)
+    prs = written(prs)
     n_prs = sum(len(v) for v in prs.values())
     lc = leetcode()
     live = live_projects(tok)
