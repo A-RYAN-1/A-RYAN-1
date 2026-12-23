@@ -6,6 +6,7 @@
   "actualbudget/actual": ["actual", "Local-first personal budgeting app (TypeScript)"],
   "cert-manager/cert-manager": ["cert-manager", "Issues and renews TLS certificates in Kubernetes (Go)"],
   "rook/rook": ["rook", "Runs Ceph storage on Kubernetes (Go)"],
+  "magic-wormhole/magic-wormhole": ["magic-wormhole", "Sends files between computers with a short code (Python)"],
   "hluk/CopyQ": ["CopyQ", "Clipboard manager with history and scripting (C++)"],
   "invoiceninja/invoiceninja": ["invoiceninja", "Invoicing, quotes and time tracking (PHP)"],
   "prometheus-operator/prometheus-operator": ["Prometheus Operator", "Runs Prometheus and Alertmanager on Kubernetes (Go)"],
