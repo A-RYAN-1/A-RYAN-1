@@ -18,7 +18,7 @@ I am a full stack developer with a backend focus at Josh Software in Pune, worki
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="35 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="36 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
@@ -108,7 +108,7 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 | 16 | [paho.mqtt.golang](https://github.com/eclipse-paho/paho.mqtt.golang) | MQTT client that publishes and subscribes through a broker (Go) | [#818](https://github.com/eclipse-paho/paho.mqtt.golang/pull/818) | ![stars](https://img.shields.io/github/stars/eclipse-paho/paho.mqtt.golang?style=flat-square&logo=github&color=lightgrey) |
 | 17 | [money-rails](https://github.com/RubyMoney/money-rails) | Money and currency fields for Rails (Ruby) | [#790](https://github.com/RubyMoney/money-rails/pull/790) | ![stars](https://img.shields.io/github/stars/RubyMoney/money-rails?style=flat-square&logo=github&color=lightgrey) |
 | 18 | [Kepler](https://github.com/sustainable-computing-io/kepler) | Per-pod energy use as Prometheus metrics (Go) | [#2584](https://github.com/sustainable-computing-io/kepler/pull/2584), [#2591](https://github.com/sustainable-computing-io/kepler/pull/2591), [#2592](https://github.com/sustainable-computing-io/kepler/pull/2592), [#2641](https://github.com/sustainable-computing-io/kepler/pull/2641), [#2709](https://github.com/sustainable-computing-io/kepler/pull/2709) | ![stars](https://img.shields.io/github/stars/sustainable-computing-io/kepler?style=flat-square&logo=github&color=lightgrey) |
-| 19 | [community-platform](https://github.com/ONEARMY/community-platform) | Community site for Precious Plastic (TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946), [#4950](https://github.com/ONEARMY/community-platform/pull/4950), [#4954](https://github.com/ONEARMY/community-platform/pull/4954), [#5039](https://github.com/ONEARMY/community-platform/pull/5039), [#5071](https://github.com/ONEARMY/community-platform/pull/5071), [#5125](https://github.com/ONEARMY/community-platform/pull/5125) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
+| 19 | [community-platform](https://github.com/ONEARMY/community-platform) | Community site for Precious Plastic (TypeScript) | [#4946](https://github.com/ONEARMY/community-platform/pull/4946), [#4950](https://github.com/ONEARMY/community-platform/pull/4950), [#4954](https://github.com/ONEARMY/community-platform/pull/4954), [#5039](https://github.com/ONEARMY/community-platform/pull/5039), [#5071](https://github.com/ONEARMY/community-platform/pull/5071), [#5125](https://github.com/ONEARMY/community-platform/pull/5125), [#5159](https://github.com/ONEARMY/community-platform/pull/5159) | ![stars](https://img.shields.io/github/stars/ONEARMY/community-platform?style=flat-square&logo=github&color=lightgrey) |
 | 20 | [casa](https://github.com/rubyforgood/casa) | Case management for CASA volunteers (Ruby) | [#7319](https://github.com/rubyforgood/casa/pull/7319) | ![stars](https://img.shields.io/github/stars/rubyforgood/casa?style=flat-square&logo=github&color=lightgrey) |
 <!-- contrib:end -->
 
