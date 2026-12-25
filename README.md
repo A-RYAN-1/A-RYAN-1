@@ -18,7 +18,7 @@ I am a full stack developer with a backend focus at Josh Software in Pune, worki
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="36 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 9 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="36 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 10 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
