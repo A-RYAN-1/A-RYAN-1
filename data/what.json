@@ -13,6 +13,7 @@
   "kubernetes-sigs/external-dns": ["external-dns", "Syncs Kubernetes services to DNS providers (Go)"],
   "concourse/concourse": ["concourse", "Container-based CI/CD pipelines (Go)"],
   "vektra/mockery": ["mockery", "Generates mocks from Go interfaces (Go)"],
+  "aws/aws-sdk-ruby": ["aws-sdk-ruby", "The official AWS SDK for Ruby (Ruby)"],
   "eclipse-paho/paho.mqtt.golang": ["paho.mqtt.golang", "MQTT client that publishes and subscribes through a broker (Go)"],
   "tortoise/tortoise-orm": ["tortoise-orm", "Async ORM with relations (Python)"],
   "RubyMoney/money-rails": ["money-rails", "Money and currency fields for Rails (Ruby)"],

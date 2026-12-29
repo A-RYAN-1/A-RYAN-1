@@ -4,7 +4,8 @@ assets/achievement-*.svg, and the generated blocks of README.md (numbers alt tex
 contributions table, selected-fixes stories (stories/*.md, top 3 by stars), achievements cards,
 writing table from the Medium feed).
 Standard library only. Needs GITHUB_TOKEN or GH_TOKEN (or `gh auth token`) for GitHub; LeetCode is public.
-Run by .github/workflows/update-profile.yml every day, or by hand from the repo root."""
+Run by .github/workflows/update-profile.yml every hour, or by hand from the repo root."""
+import calendar
 import json
 import os
 import re
@@ -28,8 +29,13 @@ ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 SKIP_OWNERS = {ME.lower()}
 # One line per project (data/what.json: repo -> [name, what it does (main language)]), shared with the oss site.
-# A merged repo missing there is not published.
+# A merged repo missing there still counts: it shows its GitHub description until the line is written.
 WHAT = json.loads((ROOT / "data" / "what.json").read_text(encoding="utf-8"))
+# Merged PRs that are not contributions (data/exclude.json: "owner/repo#n" -> why), shared with the oss site.
+EXCLUDE = json.loads((ROOT / "data" / "exclude.json").read_text(encoding="utf-8"))
+# The oss site's list is the source of truth, so the profile and the site never disagree.
+OSS_SUMMARY = "https://a-ryan-1.github.io/oss/summary.json"
+OSS_MAX_AGE = 24 * 3600
 # One line per post for the Writing table; a post missing here uses the first sentence of its subtitle.
 ONE_LINE = {
     "What Claude Code's Worktree Isolation Actually Isolates": "A lock that lasts as long as the session.",
@@ -92,15 +98,26 @@ def leetcode():
     return dict(total=c["All"], easy=c["Easy"], medium=c["Medium"], hard=c["Hard"], rank=d["profile"]["ranking"])
 
 
-def merged_prs(tok):
-    """({repo: [pr numbers]}, [(fork repo, pr number, title)]).
+def site_prs():
+    """{repo: [pr numbers]} from the oss site, or None when it cannot be read or has not been rebuilt for a day."""
+    try:
+        d = http(OSS_SUMMARY, headers={"Cache-Control": "no-cache"})
+        age = time.time() - calendar.timegm(time.strptime(d["generatedAt"][:19], "%Y-%m-%dT%H:%M:%S"))
+        if age > OSS_MAX_AGE or not d["all"]:
+            raise ValueError(f"last built {age / 3600:.0f} h ago")
+        out = defaultdict(list)
+        for p in d["all"]:
+            out[p["repo"]].append(p["number"])
+        return out
+    except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
+        print(f"oss site unavailable ({e}); reading GitHub directly")
+        return None
 
-    Merged PRs into other people's own repositories count. A PR merged into somebody's fork
-    (a fix handed to another contributor's branch) is not a merged contribution; it is
-    returned separately and not shown.
-    """
+
+def search_prs(tok):
+    """The same list straight from GitHub: merged PRs into other people's own repositories.
+    A PR merged into somebody's fork (a fix handed to another contributor's branch) is not counted."""
     out = defaultdict(list)
-    titles = {}
     page = 1
     while True:
         d = gh_get(f"/search/issues?q=author:{ME}+is:pr+is:merged&per_page=100&page={page}", tok)
@@ -108,17 +125,17 @@ def merged_prs(tok):
             repo = it["repository_url"].split("/repos/")[1]
             if repo.split("/")[0].lower() not in SKIP_OWNERS:
                 out[repo].append(it["number"])
-                titles[(repo, it["number"])] = it["title"]
         if len(d["items"]) < 100:
             break
         page += 1
-    counted, via = {}, []
-    for repo, nums in out.items():
-        if gh_get(f"/repos/{repo}", tok).get("fork"):
-            via += [(repo, n, titles[(repo, n)]) for n in nums]
-        else:
-            counted[repo] = sorted(nums)
-    return counted, sorted(via)
+    return {r: n for r, n in out.items() if not gh_get(f"/repos/{r}", tok).get("fork")}
+
+
+def merged_prs(tok):
+    """{repo: [pr numbers]}, without the PRs in data/exclude.json."""
+    found = site_prs() or search_prs(tok)
+    kept = {r: sorted(n for n in nums if f"{r}#{n}" not in EXCLUDE) for r, nums in found.items()}
+    return {r: n for r, n in kept.items() if n}
 
 
 def live_projects(tok):
@@ -173,15 +190,22 @@ def ranked(prs, info):
     return sorted(prs.items(), key=lambda kv: (-info[kv[0]]["stargazers_count"], kv[0]))
 
 
-def written(prs):
-    """Only repos with a WHAT line are published. A new one stays off every generated part until its line is written."""
-    for repo in sorted(set(prs) - set(WHAT)):
-        print(f"MISSING WHAT: add a one-line entry for {repo} to WHAT")
-    return {r: n for r, n in prs.items() if r in WHAT}
+def unwritten(prs):
+    """Repos without a WHAT line yet. They are published all the same; this only asks for a better line."""
+    missing = sorted(set(prs) - set(WHAT))
+    for repo in missing:
+        print(f"MISSING WHAT: add a one-line entry for {repo} to data/what.json")
+    return missing
 
 
 def display(repo, info):
-    return WHAT[repo]
+    if repo in WHAT:
+        return WHAT[repo]
+    desc = re.sub(r":[a-z0-9_+-]+:|[\u2300-\u27bf\U0001f000-\U0001faff\ufe0f]", "", info.get("description") or "")
+    desc = " ".join(desc.replace("|", "/").split())
+    if len(desc) > 90:
+        desc = desc[:87].rsplit(" ", 1)[0] + "..."
+    return [repo.split("/")[1], desc or f'{info.get("language") or "Open-source"} project']
 
 
 def pr_table(prs, info):
@@ -354,11 +378,10 @@ def replace_block(text, name, body):
 
 def check_stories(tok):
     """--check-stories: print merged repos without a WHAT line and top-3 repos by stars without a story; write nothing. Exit 1 if any."""
-    prs, _via = merged_prs(tok)
-    ready = written(prs)
-    info = {r: gh_get(f"/repos/{r}", tok) for r in ready}
-    _fixes, missing = fixes_block(ready, info, tok)
-    return 1 if missing or len(ready) < len(prs) else 0
+    prs = merged_prs(tok)
+    info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
+    _fixes, missing = fixes_block(prs, info, tok)
+    return 1 if unwritten(prs) or missing else 0
 
 
 def main():
@@ -366,12 +389,15 @@ def main():
     if "--check-stories" in sys.argv:
         raise SystemExit(check_stories(tok))
     if "--check-what" in sys.argv:
-        prs, _via = merged_prs(tok)
-        raise SystemExit(1 if len(written(prs)) < len(prs) else 0)
-    prs, _via = merged_prs(tok)
-    prs = written(prs)
+        raise SystemExit(1 if unwritten(merged_prs(tok)) else 0)
+    prs = merged_prs(tok)
+    unwritten(prs)
     n_prs = sum(len(v) for v in prs.values())
-    lc = leetcode()
+    try:
+        lc = leetcode()
+    except Exception as e:  # LeetCode refusing a request must not stop the PR numbers refreshing
+        print(f"leetcode unavailable ({e}); keeping its cards as they are")
+        lc = None
     live = live_projects(tok)
     raw = README.read_bytes().decode("utf-8")
     text = raw.replace("\r\n", "\n")
@@ -381,15 +407,18 @@ def main():
     before = re.search(r"(\d+) engineering posts", text)
     # the feed lists only the 10 newest posts, so the count never goes down
     posts = max(len(feed), int(before.group(1)) if before else 0) if feed else shown
+    solved = lc["total"] if lc else int(re.search(r"(\d+) LeetCode problems", text).group(1))
+    split = f'{lc["easy"]} easy, {lc["medium"]} medium, {lc["hard"]} hard' if lc else "solved in C++"
     items = [(str(n_prs), "open-source PRs merged", f"{len(prs)} projects, linked below"),
-             (str(lc["total"]), "LeetCode problems", f'{lc["easy"]} easy, {lc["medium"]} medium, {lc["hard"]} hard'),
+             (str(solved), "LeetCode problems", split),
              (str(posts), "engineering posts", "on production debugging"),
              (str(live), "projects live", "deployed on free tiers")]
     ASSETS.mkdir(exist_ok=True)
     for n, c in THEMES.items():
         (ASSETS / f"numbers-{n}.svg").write_text(numbers_svg(c, items), encoding="utf-8")
-        (ASSETS / f"leetcode-{n}.svg").write_text(leetcode_svg(c, lc), encoding="utf-8")
-    alt = f"{n_prs} open-source PRs merged, {lc['total']} LeetCode problems solved, {posts} engineering posts, {live} projects live"
+        if lc:
+            (ASSETS / f"leetcode-{n}.svg").write_text(leetcode_svg(c, lc), encoding="utf-8")
+    alt = f"{n_prs} open-source PRs merged, {solved} LeetCode problems solved, {posts} engineering posts, {live} projects live"
     text = re.sub(r'(<!-- numbers:start -->.*?<img alt=")[^"]*(")', lambda m: m.group(1) + alt + m.group(2), text, flags=re.S)
     info = {r: gh_get(f"/repos/{r}", tok) for r in prs}
     text = replace_block(text, "logos", logo_row(prs, info))
@@ -404,7 +433,7 @@ def main():
     new = text.replace("\n", "\r\n") if "\r\n" in raw else text
     if new != raw:
         README.write_bytes(new.encode("utf-8"))
-    print(f"{n_prs} merged PRs in {len(prs)} repos; leetcode {lc['total']}; {live} live; {posts} posts")
+    print(f"{n_prs} merged PRs in {len(prs)} repos; leetcode {solved}; {live} live; {posts} posts")
 
 
 if __name__ == "__main__":

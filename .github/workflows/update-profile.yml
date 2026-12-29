@@ -2,15 +2,20 @@ name: Update profile
 
 on:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 3 * * *"   # daily full refresh
+    - cron: "41 * * * *"   # hourly: PR numbers follow the oss site
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-profile
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -22,15 +27,19 @@ jobs:
         run: python scripts/update_profile.py
       - name: Commit if changed
         run: |
+          # the LeetCode rank moves all day: only the daily and manual runs commit it
+          if [ "${{ github.event.schedule }}" = "41 * * * *" ]; then git checkout -- assets/leetcode-light.svg assets/leetcode-dark.svg; fi
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "A-RYAN-1"
             git config user.email "aryan0deshmukh@gmail.com"
             git add README.md assets
             git commit -m "profile: refresh live stats"
+            git pull --rebase --autostash
             git push
           fi
       # runs after the commit: the rest of the profile still refreshes, and the failed run sends an email
       - name: Fail if a merged repo has no line yet
+        if: github.event.schedule != '41 * * * *'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/update_profile.py --check-what
