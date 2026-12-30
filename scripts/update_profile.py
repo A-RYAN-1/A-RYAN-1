@@ -213,11 +213,19 @@ def display(repo, info):
     return [repo.split("/")[1], desc or f'{info.get("language") or "Open-source"} project']
 
 
+def pr_link(repo, n):
+    """(url, text): a PR merged elsewhere shows closed on GitHub, so it links to the merged commit instead."""
+    e = ELSEWHERE.get(f"{repo}#{n}")
+    if e and "commit" in e:
+        return e["url"], f'#{n}, merged as {e["commit"]}'
+    return f"https://github.com/{repo}/pull/{n}", f"#{n}"
+
+
 def pr_table(prs, info):
     rows = ["| # | Project | What it is | Merged PRs | Stars |", "|---|---|---|---|---|"]
     for i, (repo, nums) in enumerate(ranked(prs, info), 1):
         name, desc = display(repo, info[repo])
-        links = ", ".join(f"[#{n}](https://github.com/{repo}/pull/{n})" for n in nums)
+        links = ", ".join("[{1}]({0})".format(*pr_link(repo, n)) for n in nums)
         badge = f"![stars](https://img.shields.io/github/stars/{repo}?style=flat-square&logo=github&color=lightgrey)"
         rows.append(f"| {i} | [{name}](https://github.com/{repo}) | {desc} | {links} | {badge} |")
     return "\n".join(rows)
@@ -234,8 +242,8 @@ def logo_row(prs, info):
 
 
 def prs_links(repo, nums):
-    return ", ".join(f'<a href="https://github.com/{repo}/pull/{n}">' + ("PR " if i == 0 else "") + f"#{n}</a>"
-                     for i, n in enumerate(nums))
+    links = [pr_link(repo, n) for n in nums]
+    return ", ".join(f'<a href="{url}">' + ("PR " if i == 0 else "") + f"{text}</a>" for i, (url, text) in enumerate(links))
 
 
 def inline_html(s):
