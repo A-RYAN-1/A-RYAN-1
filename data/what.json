@@ -1,4 +1,5 @@
 {
+  "golang/tools": ["tools", "Go's own developer tools and analysis packages, including gopls (Go)"],
   "grafana/grafana": ["grafana", "Dashboards for metrics, logs and traces (Go)"],
   "rclone/rclone": ["rclone", "Sync and mount any cloud storage (Go)"],
   "pingcap/tidb": ["tidb", "Distributed SQL database compatible with MySQL (Go)"],

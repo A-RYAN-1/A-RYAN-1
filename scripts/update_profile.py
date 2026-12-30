@@ -33,6 +33,8 @@ SKIP_OWNERS = {ME.lower()}
 WHAT = json.loads((ROOT / "data" / "what.json").read_text(encoding="utf-8"))
 # Merged PRs that are not contributions (data/exclude.json: "owner/repo#n" -> why), shared with the oss site.
 EXCLUDE = json.loads((ROOT / "data" / "exclude.json").read_text(encoding="utf-8"))
+# Merged outside GitHub's merge button (Gerrit closes the PR), so the merged search never returns them.
+ELSEWHERE = json.loads((ROOT / "data" / "merged-elsewhere.json").read_text(encoding="utf-8"))
 # The oss site's list is the source of truth, so the profile and the site never disagree.
 OSS_SUMMARY = "https://a-ryan-1.github.io/oss/summary.json"
 OSS_MAX_AGE = 24 * 3600
@@ -134,6 +136,9 @@ def search_prs(tok):
 def merged_prs(tok):
     """{repo: [pr numbers]}, without the PRs in data/exclude.json."""
     found = site_prs() or search_prs(tok)
+    for key in ELSEWHERE:
+        repo, number = key.split("#")
+        found[repo] = list({*found.get(repo, []), int(number)})
     kept = {r: sorted(n for n in nums if f"{r}#{n}" not in EXCLUDE) for r, nums in found.items()}
     return {r: n for r, n in kept.items() if n}
 
