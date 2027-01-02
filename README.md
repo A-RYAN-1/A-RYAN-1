@@ -18,7 +18,7 @@ I am a full stack developer with a backend focus at Josh Software in Pune, worki
 <!-- numbers:start -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg">
-  <img alt="50 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 11 projects live" src="assets/numbers-light.svg" width="100%">
+  <img alt="51 open-source PRs merged, 722 LeetCode problems solved, 8 engineering posts, 11 projects live" src="assets/numbers-light.svg" width="100%">
 </picture>
 <!-- numbers:end -->
 
@@ -98,7 +98,7 @@ Upstream fixes, each reproduced before claiming it, with the evidence in the PR.
 | 2 | [rclone](https://github.com/rclone/rclone) | Sync and mount any cloud storage (Go) | [#10171](https://github.com/rclone/rclone/pull/10171) | ![stars](https://img.shields.io/github/stars/rclone/rclone?style=flat-square&logo=github&color=lightgrey) |
 | 3 | [tidb](https://github.com/pingcap/tidb) | Distributed SQL database compatible with MySQL (Go) | [#72222](https://github.com/pingcap/tidb/pull/72222) | ![stars](https://img.shields.io/github/stars/pingcap/tidb?style=flat-square&logo=github&color=lightgrey) |
 | 4 | [podman](https://github.com/podman-container-tools/podman) | Daemonless tool for running containers and pods (Go) | [#30278](https://github.com/podman-container-tools/podman/pull/30278) | ![stars](https://img.shields.io/github/stars/podman-container-tools/podman?style=flat-square&logo=github&color=lightgrey) |
-| 5 | [actual](https://github.com/actualbudget/actual) | Local-first personal budgeting app (TypeScript) | [#9299](https://github.com/actualbudget/actual/pull/9299) | ![stars](https://img.shields.io/github/stars/actualbudget/actual?style=flat-square&logo=github&color=lightgrey) |
+| 5 | [actual](https://github.com/actualbudget/actual) | Local-first personal budgeting app (TypeScript) | [#9299](https://github.com/actualbudget/actual/pull/9299), [#9608](https://github.com/actualbudget/actual/pull/9608) | ![stars](https://img.shields.io/github/stars/actualbudget/actual?style=flat-square&logo=github&color=lightgrey) |
 | 6 | [magic-wormhole](https://github.com/magic-wormhole/magic-wormhole) | Sends files between computers with a short code (Python) | [#777](https://github.com/magic-wormhole/magic-wormhole/pull/777) | ![stars](https://img.shields.io/github/stars/magic-wormhole/magic-wormhole?style=flat-square&logo=github&color=lightgrey) |
 | 7 | [cert-manager](https://github.com/cert-manager/cert-manager) | Issues and renews TLS certificates in Kubernetes (Go) | [#9463](https://github.com/cert-manager/cert-manager/pull/9463) | ![stars](https://img.shields.io/github/stars/cert-manager/cert-manager?style=flat-square&logo=github&color=lightgrey) |
 | 8 | [rook](https://github.com/rook/rook) | Runs Ceph storage on Kubernetes (Go) | [#18598](https://github.com/rook/rook/pull/18598), [#18727](https://github.com/rook/rook/pull/18727) | ![stars](https://img.shields.io/github/stars/rook/rook?style=flat-square&logo=github&color=lightgrey) |
